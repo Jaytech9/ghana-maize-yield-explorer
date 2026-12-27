@@ -1,0 +1,321 @@
+country,iso3,crop,year,yield_t_per_ha,area_harvested_ha,production_t,area_status,production_status
+Burkina Faso,BFA,Maize,1961,0.5018,149430,74985,official,official
+Burkina Faso,BFA,Maize,1962,0.4866,160921,78306,official,official
+Burkina Faso,BFA,Maize,1963,0.6885,158000,108788,official,official
+Burkina Faso,BFA,Maize,1964,0.7614,166800,127000,official,official
+Burkina Faso,BFA,Maize,1965,0.7247,150000,108707,estimate,official
+Burkina Faso,BFA,Maize,1966,0.7333,150000,110000,estimate,official
+Burkina Faso,BFA,Maize,1967,0.55,225454,124000,official,official
+Burkina Faso,BFA,Maize,1968,0.6,228333,137000,official,official
+Burkina Faso,BFA,Maize,1969,0.6,99216,59530,official,official
+Burkina Faso,BFA,Maize,1970,0.6447,85854,55348,official,official
+Burkina Faso,BFA,Maize,1971,0.7394,89795,66394,official,official
+Burkina Faso,BFA,Maize,1972,0.7249,80939,58676,official,official
+Burkina Faso,BFA,Maize,1973,0.6578,88680,58330,official,official
+Burkina Faso,BFA,Maize,1974,0.5626,130000,73136,estimate,official
+Burkina Faso,BFA,Maize,1975,0.5873,143860,84490,official,official
+Burkina Faso,BFA,Maize,1976,0.8456,71000,60041,unofficial,official
+Burkina Faso,BFA,Maize,1977,0.8194,90000,73748,estimate,official
+Burkina Faso,BFA,Maize,1978,0.9313,115664,107713,official,official
+Burkina Faso,BFA,Maize,1979,0.9067,109720,99487,official,official
+Burkina Faso,BFA,Maize,1980,0.9029,115747,104510,official,official
+Burkina Faso,BFA,Maize,1981,0.8297,142897,118563,official,official
+Burkina Faso,BFA,Maize,1982,0.8235,135155,111294,official,official
+Burkina Faso,BFA,Maize,1983,0.5647,125280,70743,official,official
+Burkina Faso,BFA,Maize,1984,0.6408,120783,77399,official,official
+Burkina Faso,BFA,Maize,1985,0.991,143069,141782,official,official
+Burkina Faso,BFA,Maize,1986,0.9388,165070,154960,official,official
+Burkina Faso,BFA,Maize,1987,0.7408,176156,130502,official,official
+Burkina Faso,BFA,Maize,1988,0.8194,276668,226715,official,official
+Burkina Faso,BFA,Maize,1989,1.1623,221034,256913,official,official
+Burkina Faso,BFA,Maize,1990,1.4612,176500,257900,official,official
+Burkina Faso,BFA,Maize,1991,1.6868,186800,315100,official,official
+Burkina Faso,BFA,Maize,1992,1.5238,224900,342700,official,official
+Burkina Faso,BFA,Maize,1993,1.3722,197298,270723,official,official
+Burkina Faso,BFA,Maize,1994,1.6042,218367,350315,official,official
+Burkina Faso,BFA,Maize,1995,1.1441,185731,212493,official,official
+Burkina Faso,BFA,Maize,1996,1.5521,189235,293707,official,official
+Burkina Faso,BFA,Maize,1997,1.5185,241333,366467,official,official
+Burkina Faso,BFA,Maize,1998,1.3919,271405,377758,official,official
+Burkina Faso,BFA,Maize,1999,1.6241,288745,468948,official,official
+Burkina Faso,BFA,Maize,2000,1.7543,241401,423494,official,official
+Burkina Faso,BFA,Maize,2001,1.8115,334682,606291,official,official
+Burkina Faso,BFA,Maize,2002,1.7381,375755,653081,official,official
+Burkina Faso,BFA,Maize,2003,1.5284,435425,665508,official,official
+Burkina Faso,BFA,Maize,2004,1.2666,380124,481474,official,official
+Burkina Faso,BFA,Maize,2005,1.8058,442497,799052,official,official
+Burkina Faso,BFA,Maize,2006,1.9444,445732,866664,official,official
+Burkina Faso,BFA,Maize,2007,1.1736,471927,553874,official,official
+Burkina Faso,BFA,Maize,2008,1.6662,608368,1013634,official,official
+Burkina Faso,BFA,Maize,2009,1.5286,585230,894558,official,official
+Burkina Faso,BFA,Maize,2010,1.4342,790321,1133452,official,official
+Burkina Faso,BFA,Maize,2011,1.5356,701196,1076753,official,official
+Burkina Faso,BFA,Maize,2012,1.8386,846488,1556316,official,official
+Burkina Faso,BFA,Maize,2013,1.7353,913630,1585418,official,official
+Burkina Faso,BFA,Maize,2014,1.9109,749935,1433085,official,official
+Burkina Faso,BFA,Maize,2015,1.792,820117,1469612,official,official
+Burkina Faso,BFA,Maize,2016,1.7577,911728,1602525,official,official
+Burkina Faso,BFA,Maize,2017,1.6034,956386,1533431,official,official
+Burkina Faso,BFA,Maize,2018,1.6681,1019181,1700127.04,official,official
+Burkina Faso,BFA,Maize,2019,1.6858,1014907,1710897.56,official,official
+Burkina Faso,BFA,Maize,2020,1.7625,1089389,1920101,official,official
+Burkina Faso,BFA,Maize,2021,1.5208,1218764,1853510,official,official
+Burkina Faso,BFA,Maize,2022,1.6602,1090429,1810276.28,official,official
+Burkina Faso,BFA,Maize,2023,1.6367,1219167,1995359.46,official,official
+Burkina Faso,BFA,Maize,2024,1.6818,1100000,1850000,unofficial,unofficial
+Côte d'Ivoire,CIV,Maize,1961,0.5294,187000,99000,official,official
+Côte d'Ivoire,CIV,Maize,1962,0.7623,223000,170000,official,official
+Côte d'Ivoire,CIV,Maize,1963,0.6815,248000,169000,official,official
+Côte d'Ivoire,CIV,Maize,1964,0.6929,254000,176000,official,official
+Côte d'Ivoire,CIV,Maize,1965,0.695,259000,180000,official,official
+Côte d'Ivoire,CIV,Maize,1966,0.7143,273000,195000,official,official
+Côte d'Ivoire,CIV,Maize,1967,0.7746,284000,220000,official,official
+Côte d'Ivoire,CIV,Maize,1968,0.6867,300000,206000,official,official
+Côte d'Ivoire,CIV,Maize,1969,0.7808,333000,260000,official,official
+Côte d'Ivoire,CIV,Maize,1970,0.7046,328000,231100,official,official
+Côte d'Ivoire,CIV,Maize,1971,0.8321,336500,280000,official,official
+Côte d'Ivoire,CIV,Maize,1972,0.6716,336500,226000,official,official
+Côte d'Ivoire,CIV,Maize,1973,0.6686,347000,232000,official,official
+Côte d'Ivoire,CIV,Maize,1974,0.6417,374000,240000,official,official
+Côte d'Ivoire,CIV,Maize,1975,0.5217,506000,264000,official,official
+Côte d'Ivoire,CIV,Maize,1976,0.4768,518000,247000,official,official
+Côte d'Ivoire,CIV,Maize,1977,0.4796,538000,258000,official,official
+Côte d'Ivoire,CIV,Maize,1978,0.4681,564000,264000,official,official
+Côte d'Ivoire,CIV,Maize,1979,0.4709,584000,275000,official,official
+Côte d'Ivoire,CIV,Maize,1980,0.812,468000,380000,official,official
+Côte d'Ivoire,CIV,Maize,1981,0.8163,490000,400000,official,official
+Côte d'Ivoire,CIV,Maize,1982,0.8269,520000,430000,official,official
+Côte d'Ivoire,CIV,Maize,1983,0.7455,550000,410000,official,official
+Côte d'Ivoire,CIV,Maize,1984,0.8739,595000,520000,official,official
+Côte d'Ivoire,CIV,Maize,1985,0.9006,533000,480000,official,official
+Côte d'Ivoire,CIV,Maize,1986,0.7,600000,420000,official,official
+Côte d'Ivoire,CIV,Maize,1987,0.6765,643000,435000,official,official
+Côte d'Ivoire,CIV,Maize,1988,0.6995,659000,461000,official,official
+Côte d'Ivoire,CIV,Maize,1989,0.6993,675000,472000,official,official
+Côte d'Ivoire,CIV,Maize,1990,1.1904,406596,484000,official,official
+Côte d'Ivoire,CIV,Maize,1991,1.2533,396560,497000,official,official
+Côte d'Ivoire,CIV,Maize,1992,1.3195,389538,514000,official,official
+Côte d'Ivoire,CIV,Maize,1993,1.3892,372144,517000,official,official
+Côte d'Ivoire,CIV,Maize,1994,1.4627,366454,536000,official,official
+Côte d'Ivoire,CIV,Maize,1995,1.54,358449,552000,official,official
+Côte d'Ivoire,CIV,Maize,1996,1.6214,350942,569000,official,official
+Côte d'Ivoire,CIV,Maize,1997,1.707,324901,554618,official,official
+Côte d'Ivoire,CIV,Maize,1998,1.7973,312672,561951,official,official
+Côte d'Ivoire,CIV,Maize,1999,1.9622,290181,569382,official,official
+Côte d'Ivoire,CIV,Maize,2000,2.0287,284372,576910,official,official
+Côte d'Ivoire,CIV,Maize,2001,2.0975,278680,584538,official,official
+Côte d'Ivoire,CIV,Maize,2002,2.1687,273101,592267,official,official
+Côte d'Ivoire,CIV,Maize,2003,2.2422,267635,600098,official,official
+Côte d'Ivoire,CIV,Maize,2004,2.2242,278679,619831,official,official
+Côte d'Ivoire,CIV,Maize,2005,2.1138,302879,640213,official,official
+Côte d'Ivoire,CIV,Maize,2006,2.1157,301906,638753,official,official
+Côte d'Ivoire,CIV,Maize,2007,1.7643,301495,531940,official,official
+Côte d'Ivoire,CIV,Maize,2008,2.0313,310237,630188,official,official
+Côte d'Ivoire,CIV,Maize,2009,1.9966,319232,637372,official,official
+Côte d'Ivoire,CIV,Maize,2010,1.98,324045,641610,official,official
+Côte d'Ivoire,CIV,Maize,2011,1.8969,327800,621790,official,official
+Côte d'Ivoire,CIV,Maize,2012,2.12,308839,654738,official,official
+Côte d'Ivoire,CIV,Maize,2013,2.1479,307869,661285,imputed,official
+Côte d'Ivoire,CIV,Maize,2014,2.1491,316407,680000,imputed,unofficial
+Côte d'Ivoire,CIV,Maize,2015,2.0608,497864,1026000,imputed,official
+Côte d'Ivoire,CIV,Maize,2016,2.0486,472032,967000,imputed,official
+Côte d'Ivoire,CIV,Maize,2017,2.0763,493661,1025000,imputed,official
+Côte d'Ivoire,CIV,Maize,2018,2.0947,503630,1054960,imputed,official
+Côte d'Ivoire,CIV,Maize,2019,2.0265,544000,1102433,unofficial,official
+Côte d'Ivoire,CIV,Maize,2020,2.1773,540000,1175715,unofficial,official
+Côte d'Ivoire,CIV,Maize,2021,2.1103,540000,1139557,unofficial,official
+Côte d'Ivoire,CIV,Maize,2022,2.221,540000,1199340,unofficial,official
+Côte d'Ivoire,CIV,Maize,2023,2.6227,540000,1416232,unofficial,official
+Côte d'Ivoire,CIV,Maize,2024,2.5635,640000,1640661,unofficial,official
+Ghana,GHA,Maize,1961,0.9536,237000,226000,estimate,unofficial
+Ghana,GHA,Maize,1962,0.9283,237000,220000,estimate,estimate
+Ghana,GHA,Maize,1963,0.9039,202340,182889,official,official
+Ghana,GHA,Maize,1964,0.8537,202340,172728,official,official
+Ghana,GHA,Maize,1965,1.2062,173277,209001,official,official
+Ghana,GHA,Maize,1966,1.6026,250900,402100,official,official
+Ghana,GHA,Maize,1967,1.164,294600,342917,official,official
+Ghana,GHA,Maize,1968,1.1089,271500,301056,official,official
+Ghana,GHA,Maize,1969,1.1047,275182,304000,official,official
+Ghana,GHA,Maize,1970,1.0643,452500,481600,official,official
+Ghana,GHA,Maize,1971,1.0758,432600,465400,official,official
+Ghana,GHA,Maize,1972,1.0358,388500,402400,official,official
+Ghana,GHA,Maize,1973,1.0525,405500,426800,official,official
+Ghana,GHA,Maize,1974,1.1431,424900,485700,official,official
+Ghana,GHA,Maize,1975,1.0741,319700,343400,official,official
+Ghana,GHA,Maize,1976,1.0438,274000,286000,official,official
+Ghana,GHA,Maize,1977,1.0703,256000,274000,official,official
+Ghana,GHA,Maize,1978,1.0634,205000,218000,official,official
+Ghana,GHA,Maize,1979,1.0615,358000,380000,official,official
+Ghana,GHA,Maize,1980,0.8682,440000,382000,official,official
+Ghana,GHA,Maize,1981,1.0161,372000,378000,official,official
+Ghana,GHA,Maize,1982,0.9276,373000,346000,official,official
+Ghana,GHA,Maize,1983,0.43,400000,172000,official,official
+Ghana,GHA,Maize,1984,0.9613,724000,696000,official,official
+Ghana,GHA,Maize,1985,1.0086,579000,584000,official,official
+Ghana,GHA,Maize,1986,1.1845,472000,559100,official,official
+Ghana,GHA,Maize,1987,1.0907,548000,597700,official,official
+Ghana,GHA,Maize,1988,1.3907,540000,751000,official,official
+Ghana,GHA,Maize,1989,1.261,567000,715000,official,official
+Ghana,GHA,Maize,1990,1.1889,464800,552600,official,official
+Ghana,GHA,Maize,1991,1.526,610400,931500,official,official
+Ghana,GHA,Maize,1992,1.204,606800,730600,official,official
+Ghana,GHA,Maize,1993,1.5092,636700,960900,official,official
+Ghana,GHA,Maize,1994,1.4933,629400,939908,official,official
+Ghana,GHA,Maize,1995,1.502,688600,1034300,official,official
+Ghana,GHA,Maize,1996,1.5153,664950,1007610,official,official
+Ghana,GHA,Maize,1997,1.5285,651600,996000,official,official
+Ghana,GHA,Maize,1998,1.485,696620,1034500,official,official
+Ghana,GHA,Maize,1999,1.4557,696900,1014450,official,official
+Ghana,GHA,Maize,2000,1.4578,694700,1012700,official,official
+Ghana,GHA,Maize,2001,1.315,713303,937973,official,official
+Ghana,GHA,Maize,2002,1.49,939600,1400000,official,official
+Ghana,GHA,Maize,2003,1.6272,791900,1288600,official,official
+Ghana,GHA,Maize,2004,1.5794,732955,1157621,official,official
+Ghana,GHA,Maize,2005,1.5613,750000,1171000,official,official
+Ghana,GHA,Maize,2006,1.4994,793000,1189000,official,official
+Ghana,GHA,Maize,2007,1.5437,790070,1219600,official,official
+Ghana,GHA,Maize,2008,1.7371,846260,1470080,official,official
+Ghana,GHA,Maize,2009,1.6969,954430,1619590,official,official
+Ghana,GHA,Maize,2010,1.8874,991669,1871695,official,official
+Ghana,GHA,Maize,2011,1.6458,1023177,1683984,official,official
+Ghana,GHA,Maize,2012,1.8712,1042083,1949897,official,official
+Ghana,GHA,Maize,2013,1.724,1023459,1764477,official,official
+Ghana,GHA,Maize,2014,1.7291,1019000,1762000,official,official
+Ghana,GHA,Maize,2015,1.9218,880250,1691643.9,official,official
+Ghana,GHA,Maize,2016,1.95,883031,1721910.12,official,official
+Ghana,GHA,Maize,2017,2.0112,1000000,2011179.42,unofficial,official
+Ghana,GHA,Maize,2018,2.2589,1021000,2306383.95,official,official
+Ghana,GHA,Maize,2019,2.5313,1150000,2911000,official,official
+Ghana,GHA,Maize,2020,2.5828,1189000,3071000,official,official
+Ghana,GHA,Maize,2021,2.53,1266000,3203000,official,official
+Ghana,GHA,Maize,2022,2.5044,1300000,3255718,unofficial,unofficial
+Ghana,GHA,Maize,2023,2.7531,1300000,3579000,unofficial,unofficial
+Ghana,GHA,Maize,2024,2.7721,1368623,3794000,imputed,unofficial
+Nigeria,NGA,Maize,1961,0.8051,1375000,1107000,official,official
+Nigeria,NGA,Maize,1962,0.8848,1120000,991000,official,official
+Nigeria,NGA,Maize,1963,1.0237,1140000,1167000,official,official
+Nigeria,NGA,Maize,1964,0.76,1471000,1118000,official,official
+Nigeria,NGA,Maize,1965,0.8262,1404000,1160000,official,official
+Nigeria,NGA,Maize,1966,0.8515,1145000,975000,official,official
+Nigeria,NGA,Maize,1967,0.8169,1163000,950000,official,official
+Nigeria,NGA,Maize,1968,1.0283,1095000,1126000,official,official
+Nigeria,NGA,Maize,1969,0.9154,1371000,1255000,official,official
+Nigeria,NGA,Maize,1970,0.9959,1449000,1443000,official,official
+Nigeria,NGA,Maize,1971,1.046,1218000,1274000,official,official
+Nigeria,NGA,Maize,1972,0.5731,1115000,639000,official,official
+Nigeria,NGA,Maize,1973,0.6485,1246000,808000,official,official
+Nigeria,NGA,Maize,1974,0.9119,579000,528000,official,official
+Nigeria,NGA,Maize,1975,1.3718,971000,1332000,official,official
+Nigeria,NGA,Maize,1976,1.1973,892000,1068000,official,official
+Nigeria,NGA,Maize,1977,1.0656,610000,650000,official,official
+Nigeria,NGA,Maize,1978,1.2678,519000,658000,official,official
+Nigeria,NGA,Maize,1979,1.1482,425000,488000,official,official
+Nigeria,NGA,Maize,1980,1.3161,465000,612000,official,official
+Nigeria,NGA,Maize,1981,1.6438,438000,720000,official,official
+Nigeria,NGA,Maize,1982,1.3777,556000,766000,official,official
+Nigeria,NGA,Maize,1983,0.9707,1058000,1027000,official,official
+Nigeria,NGA,Maize,1984,1.139,1050000,1196000,official,official
+Nigeria,NGA,Maize,1985,1.1735,1556000,1826000,official,official
+Nigeria,NGA,Maize,1986,1.2679,2800000,3550000,estimate,official
+Nigeria,NGA,Maize,1987,1.3533,3408000,4612000,official,official
+Nigeria,NGA,Maize,1988,1.6401,3212000,5268000,official,official
+Nigeria,NGA,Maize,1989,1.395,3590000,5008000,official,official
+Nigeria,NGA,Maize,1990,1.1301,5104000,5768000,official,official
+Nigeria,NGA,Maize,1991,1.1299,5142000,5810000,official,official
+Nigeria,NGA,Maize,1992,1.1181,5223000,5840000,official,official
+Nigeria,NGA,Maize,1993,1.1848,5309000,6290000,official,official
+Nigeria,NGA,Maize,1994,1.272,5426000,6902000,official,official
+Nigeria,NGA,Maize,1995,1.2666,5472000,6931000,official,official
+Nigeria,NGA,Maize,1996,1.3261,4273400,5667000,official,official
+Nigeria,NGA,Maize,1997,1.251,4200000,5254000,official,official
+Nigeria,NGA,Maize,1998,1.32,3884000,5127000,official,official
+Nigeria,NGA,Maize,1999,1.5998,3423000,5476000,official,official
+Nigeria,NGA,Maize,2000,1.3001,3159000,4107000,official,official
+Nigeria,NGA,Maize,2001,1.3999,3283000,4596000,official,official
+Nigeria,NGA,Maize,2002,1.4899,3282000,4890000,official,official
+Nigeria,NGA,Maize,2003,1.4999,3469000,5203000,official,official
+Nigeria,NGA,Maize,2004,1.6002,3479000,5567000,official,official
+Nigeria,NGA,Maize,2005,1.6598,3589000,5957000,official,official
+Nigeria,NGA,Maize,2006,1.8182,3905000,7100000,official,official
+Nigeria,NGA,Maize,2007,1.7049,3944000,6724000,official,official
+Nigeria,NGA,Maize,2008,1.9571,3845000,7525000,official,official
+Nigeria,NGA,Maize,2009,2.1961,3350560,7358260,official,official
+Nigeria,NGA,Maize,2010,1.8502,4149310,7676850,official,official
+Nigeria,NGA,Maize,2011,1.6271,5456540,8878456,official,official
+Nigeria,NGA,Maize,2012,1.5118,5751300,8694900,official,official
+Nigeria,NGA,Maize,2013,1.4616,5762700,8422670,official,official
+Nigeria,NGA,Maize,2014,1.7002,6346551,10790600,official,official
+Nigeria,NGA,Maize,2015,1.7188,5550360,9540190,official,official
+Nigeria,NGA,Maize,2016,1.7837,5904906,10532340,official,official
+Nigeria,NGA,Maize,2017,1.6641,6389296,10632299,official,official
+Nigeria,NGA,Maize,2018,1.6716,6541183,10934149,official,official
+Nigeria,NGA,Maize,2019,1.8572,6783924,12598945,imputed,official
+Nigeria,NGA,Maize,2020,2.0506,6048600,12403300,official,official
+Nigeria,NGA,Maize,2021,2.0538,6205280,12744450,official,official
+Nigeria,NGA,Maize,2022,2.2326,5800000,12948920,unofficial,unofficial
+Nigeria,NGA,Maize,2023,1.9391,5700000,11053000,unofficial,unofficial
+Nigeria,NGA,Maize,2024,2.0298,5500000,11164000,unofficial,unofficial
+Togo,TGO,Maize,1961,0.4926,148000,72900,estimate,official
+Togo,TGO,Maize,1962,0.6047,138981,84039,official,official
+Togo,TGO,Maize,1963,0.4759,139000,66150,official,official
+Togo,TGO,Maize,1964,0.44,175000,77000,official,official
+Togo,TGO,Maize,1965,0.4254,183745,78174,official,official
+Togo,TGO,Maize,1966,0.5309,192075,101968,official,official
+Togo,TGO,Maize,1967,0.4945,188171,93050,official,official
+Togo,TGO,Maize,1968,0.5779,199000,115000,official,official
+Togo,TGO,Maize,1969,0.8712,132000,115000,official,official
+Togo,TGO,Maize,1970,1.2133,150000,182000,official,official
+Togo,TGO,Maize,1971,1.2133,150000,182000,official,official
+Togo,TGO,Maize,1972,1.1115,103500,115040,official,official
+Togo,TGO,Maize,1973,1.1179,103500,115704,official,official
+Togo,TGO,Maize,1974,1.1774,106500,125397,official,official
+Togo,TGO,Maize,1975,1.2337,109500,135090,official,official
+Togo,TGO,Maize,1976,0.8291,114000,94520,official,official
+Togo,TGO,Maize,1977,0.9942,124450,123731,official,official
+Togo,TGO,Maize,1978,1.1714,118400,138698,official,official
+Togo,TGO,Maize,1979,1.1637,136900,159308,official,official
+Togo,TGO,Maize,1980,0.9208,150300,138391,official,official
+Togo,TGO,Maize,1981,0.988,152800,150970,official,official
+Togo,TGO,Maize,1982,0.8615,175200,150929,official,official
+Togo,TGO,Maize,1983,0.6691,216200,144663,official,official
+Togo,TGO,Maize,1984,0.9294,238600,221756,official,official
+Togo,TGO,Maize,1985,0.9061,200400,181576,official,official
+Togo,TGO,Maize,1986,0.6454,196801,127022,official,official
+Togo,TGO,Maize,1987,0.7652,224943,172132,official,official
+Togo,TGO,Maize,1988,1.1099,267000,296347,official,official
+Togo,TGO,Maize,1989,1.0734,267700,287348,official,official
+Togo,TGO,Maize,1990,0.9653,295712,285448,official,official
+Togo,TGO,Maize,1991,0.906,255400,231400,official,official
+Togo,TGO,Maize,1992,1.014,274200,278042,official,official
+Togo,TGO,Maize,1993,1.1599,338900,393076,official,official
+Togo,TGO,Maize,1994,0.9306,373579,347645,official,official
+Togo,TGO,Maize,1995,0.8553,339565,290432,official,official
+Togo,TGO,Maize,1996,0.9404,412118,387562,official,official
+Togo,TGO,Maize,1997,1.0676,423534,452159,official,official
+Togo,TGO,Maize,1998,0.8673,404107,350484,official,official
+Togo,TGO,Maize,1999,1.1979,412018,493570,official,official
+Togo,TGO,Maize,2000,1.202,401053,482055,official,official
+Togo,TGO,Maize,2001,1.3071,411581,537960,official,official
+Togo,TGO,Maize,2002,1.2652,403153,510084,official,official
+Togo,TGO,Maize,2003,1.2728,422644,537960,official,official
+Togo,TGO,Maize,2004,1.092,479549,523647,official,official
+Togo,TGO,Maize,2005,1.1577,440082,509468,official,official
+Togo,TGO,Maize,2006,1.1551,470384,543342,official,official
+Togo,TGO,Maize,2007,1.1664,468156,546050,official,official
+Togo,TGO,Maize,2008,1.1922,494963,590106,official,official
+Togo,TGO,Maize,2009,1.2559,518955,651739,official,official
+Togo,TGO,Maize,2010,1.1937,534572,638129,official,official
+Togo,TGO,Maize,2011,1.2453,522630,650831,official,official
+Togo,TGO,Maize,2012,1.1914,693035,825710,official,official
+Togo,TGO,Maize,2013,0.9244,749288,692610,official,official
+Togo,TGO,Maize,2014,1.1959,696588,833044,official,official
+Togo,TGO,Maize,2015,1.3895,571886,794661,official,official
+Togo,TGO,Maize,2016,1.2235,675831,826896,official,official
+Togo,TGO,Maize,2017,1.2308,694422,854689,official,official
+Togo,TGO,Maize,2018,1.2396,715275,886630,official,official
+Togo,TGO,Maize,2019,1.2271,743273,912086,official,official
+Togo,TGO,Maize,2020,1.226,721872,885030,official,official
+Togo,TGO,Maize,2021,1.2302,755187,929020,official,official
+Togo,TGO,Maize,2022,1.2538,763336,957047,official,official
+Togo,TGO,Maize,2023,1.2537,808000,1013000,unofficial,unofficial
+Togo,TGO,Maize,2024,1.2562,804000,1010000,unofficial,unofficial

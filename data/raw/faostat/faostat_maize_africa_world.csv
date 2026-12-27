@@ -1,0 +1,129 @@
+region,region_type,crop,year,yield_t_per_ha,area_harvested_ha,production_t
+Africa,continent,Maize,1961,1.0444,15461095,16147243
+Africa,continent,Maize,1962,1.1112,15814174,17572218
+Africa,continent,Maize,1963,1.1094,15909401,17649653
+Africa,continent,Maize,1964,0.9796,16508202,16171887
+Africa,continent,Maize,1965,1.0272,16497703,16946728
+Africa,continent,Maize,1966,1.0729,16686737,17902546
+Africa,continent,Maize,1967,1.3685,17337562,23727169
+Africa,continent,Maize,1968,1.0753,17604062,18930217
+Africa,continent,Maize,1969,1.1412,17635390,20126071
+Africa,continent,Maize,1970,1.1382,17465843,19879867
+Africa,continent,Maize,1971,1.3477,17693834,23845506
+Africa,continent,Maize,1972,1.3791,18178786,25070253
+Africa,continent,Maize,1973,1.0654,17618624,18770164
+Africa,continent,Maize,1974,1.4605,18640488,27224936
+Africa,continent,Maize,1975,1.4206,18745365,26628837
+Africa,continent,Maize,1976,1.3861,19196418,26607550
+Africa,continent,Maize,1977,1.5093,18176934,27434346
+Africa,continent,Maize,1978,1.5377,18148616,27907318
+Africa,continent,Maize,1979,1.3985,17802726,24897437
+Africa,continent,Maize,1980,1.5579,18056989,28131176
+Africa,continent,Maize,1981,1.8503,17948879,33211314
+Africa,continent,Maize,1982,1.4669,18440271,27049835
+Africa,continent,Maize,1983,1.1567,19438965,22485612
+Africa,continent,Maize,1984,1.2021,19604764,23566959
+Africa,continent,Maize,1985,1.4991,20433749,30633139
+Africa,continent,Maize,1986,1.4493,22652715,32829664
+Africa,continent,Maize,1987,1.3412,23552576,31589121
+Africa,continent,Maize,1988,1.5071,24181254,36443508
+Africa,continent,Maize,1989,1.6927,24566917,41584189
+Africa,continent,Maize,1990,1.5132,24748798,37450241.05
+Africa,continent,Maize,1991,1.4927,24695809,36863135.83
+Africa,continent,Maize,1992,1.136,25117924,28532804.91
+Africa,continent,Maize,1993,1.557,25938512,40386014.95
+Africa,continent,Maize,1994,1.6024,27023883,43301740.87
+Africa,continent,Maize,1995,1.3934,25117587,34997650.94
+Africa,continent,Maize,1996,1.7152,25205053,43231959.1
+Africa,continent,Maize,1997,1.6209,25610930,41513535.23
+Africa,continent,Maize,1998,1.591,25075405,39895534.36
+Africa,continent,Maize,1999,1.7458,24335595,42484073.62
+Africa,continent,Maize,2000,1.8062,24248320,43798254
+Africa,continent,Maize,2001,1.7287,23972622,41440337
+Africa,continent,Maize,2002,1.7577,25577918,44959371
+Africa,continent,Maize,2003,1.6127,28272489,45596239
+Africa,continent,Maize,2004,1.7381,27782249,48287198.28
+Africa,continent,Maize,2005,1.7019,29594800,50366462.53
+Africa,continent,Maize,2006,1.7823,28153271,50176568.68
+Africa,continent,Maize,2007,1.7284,28548099,49342661.13
+Africa,continent,Maize,2008,1.8743,31513386,59065774.75
+Africa,continent,Maize,2009,2.0048,30372041,60890379.34
+Africa,continent,Maize,2010,2.0233,33251321,67276474.8
+Africa,continent,Maize,2011,1.8735,35350196,66229321.98
+Africa,continent,Maize,2012,1.987,36398762,72323875.74
+Africa,continent,Maize,2013,1.9013,37681128,71644948.7
+Africa,continent,Maize,2014,2.0865,38463088,80252391.1
+Africa,continent,Maize,2015,1.9534,37751033,73743125.15
+Africa,continent,Maize,2016,1.8848,39014273,73535561.46
+Africa,continent,Maize,2017,2.1533,42022602,90488086.01
+Africa,continent,Maize,2018,1.9839,42303241,83925523.02
+Africa,continent,Maize,2019,2.0182,42524094,85822499.08
+Africa,continent,Maize,2020,2.1669,43418368,94084797.32
+Africa,continent,Maize,2021,2.2192,44218287,98129831.41
+Africa,continent,Maize,2022,2.1885,43905328,96084834.28
+Africa,continent,Maize,2023,2.1437,46380931,99426960.27
+Africa,continent,Maize,2024,2.0697,46534527,96310952.54
+Western Africa,subregion,Maize,1961,0.7414,2727689,2022383
+Western Africa,subregion,Maize,1962,0.7681,2604823,2000826
+Western Africa,subregion,Maize,1963,0.8234,2582723,2126736
+Western Africa,subregion,Maize,1964,0.7243,3005019,2176529
+Western Africa,subregion,Maize,1965,0.7651,2848906,2179719
+Western Africa,subregion,Maize,1966,0.838,2677172,2243597
+Western Africa,subregion,Maize,1967,0.7818,2877356,2249409
+Western Africa,subregion,Maize,1968,0.8524,2717393,2316322
+Western Africa,subregion,Maize,1969,0.8568,2812876,2410128
+Western Africa,subregion,Maize,1970,0.9257,3036044,2810320
+Western Africa,subregion,Maize,1971,0.9449,2798089,2644019
+Western Africa,subregion,Maize,1972,0.6964,2589558,1803266
+Western Africa,subregion,Maize,1973,0.7577,2725785,2065430
+Western Africa,subregion,Maize,1974,0.8854,2152453,1905711
+Western Africa,subregion,Maize,1975,0.9962,2612309,2602474
+Western Africa,subregion,Maize,1976,0.9125,2388700,2179606
+Western Africa,subregion,Maize,1977,0.8462,2184892,1848786
+Western Africa,subregion,Maize,1978,0.9158,2184724,2000667
+Western Africa,subregion,Maize,1979,0.8527,2296750,1958351
+Western Africa,subregion,Maize,1980,0.9349,2282663,2134165
+Western Africa,subregion,Maize,1981,1.0154,2332684,2368494
+Western Africa,subregion,Maize,1982,0.9578,2461873,2357880
+Western Africa,subregion,Maize,1983,0.78,3149782,2456919
+Western Africa,subregion,Maize,1984,0.975,3523291,3435085
+Western Africa,subregion,Maize,1985,1.0597,3859847,4090422
+Western Africa,subregion,Maize,1986,1.119,5065035,5667611
+Western Africa,subregion,Maize,1987,1.1538,5774854,6663205
+Western Africa,subregion,Maize,1988,1.3483,5872216,7917749
+Western Africa,subregion,Maize,1989,1.2287,6242764,7670586
+Western Africa,subregion,Maize,1990,1.1184,7380068,8254032
+Western Africa,subregion,Maize,1991,1.1629,7528497,8755253
+Western Africa,subregion,Maize,1992,1.1268,7691078,8666051
+Western Africa,subregion,Maize,1993,1.2049,7932383,9557979
+Western Africa,subregion,Maize,1994,1.2596,8115464,10221944
+Western Africa,subregion,Maize,1995,1.2653,8070665,10211588
+Western Africa,subregion,Maize,1996,1.317,6934663,9132667
+Western Africa,subregion,Maize,1997,1.2993,6954711,9036087
+Western Africa,subregion,Maize,1998,1.317,6740182,8876652
+Western Africa,subregion,Maize,1999,1.5123,6535493,9883668
+Western Africa,subregion,Maize,2000,1.3459,5998284,8073118
+Western Africa,subregion,Maize,2001,1.3892,6342603,8811152
+Western Africa,subregion,Maize,2002,1.4442,6745828,9742636
+Western Africa,subregion,Maize,2003,1.5082,6937352,10462678
+Western Africa,subregion,Maize,2004,1.5419,6892182,10626912
+Western Africa,subregion,Maize,2005,1.5873,7309573,11602653
+Western Africa,subregion,Maize,2006,1.6568,7725073,12798756
+Western Africa,subregion,Maize,2007,1.5561,7749768,12059586
+Western Africa,subregion,Maize,2008,1.705,8174067,13937191
+Western Africa,subregion,Maize,2009,1.9225,7709804,14822148
+Western Africa,subregion,Maize,2010,1.7233,8859443,15267474.03
+Western Africa,subregion,Maize,2011,1.5627,10379016,16219581
+Western Africa,subregion,Maize,2012,1.5754,10966463,17276179.56
+Western Africa,subregion,Maize,2013,1.5247,11207000,17086994.69
+Western Africa,subregion,Maize,2014,1.6651,11772601,19602620.99
+Western Africa,subregion,Maize,2015,1.7226,11165665,19234165.56
+Western Africa,subregion,Maize,2016,1.7752,11880945,21090663.03
+Western Africa,subregion,Maize,2017,1.7491,12829446,22439945.06
+Western Africa,subregion,Maize,2018,1.7735,13200601,23411480.63
+Western Africa,subregion,Maize,2019,1.8527,14064354,26057027.9
+Western Africa,subregion,Maize,2020,2.0178,12993275,26217251.16
+Western Africa,subregion,Maize,2021,1.9351,13817818,26739174.36
+Western Africa,subregion,Maize,2022,2.0628,13295451,27426128.02
+Western Africa,subregion,Maize,2023,1.862,14214630,26468177.4
+Western Africa,subregion,Maize,2024,1.979,13818735,27347811.57
