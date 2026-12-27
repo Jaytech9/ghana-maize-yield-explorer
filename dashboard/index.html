@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghana Maize Yield Explorer</title>
+<meta name="description" content="Ghana maize yields 1961–2024: national trend, regional differences, rainfall and the yield gap with neighbours. By Jones Yaw Kwamehene.">
+<style>
+.viz-root{color-scheme:light;--surface-0:#f6f6f4;--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e6e6e6;--axis:#bdbdbd;--border:#e3e3e0;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;
+--seq1:#cce3fd;--seq2:#9dc8f7;--seq3:#6aabf1;--seq4:#338ced;--seq5:#2370cd;--seq6:#1757ac;--seq7:#0e3d7e;
+--div-neg:#ec4647;--div-neg2:#f5a3a3;--div-mid:#efefef;--div-pos2:#9dc8f7;--div-pos:#2370cd;--trend:#9c9c9c;--accent:#257de0}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2c2c2c;--axis:#4a4a4a;--border:#2c2c2c;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;
+--seq1:#0e3d7e;--seq2:#0f4a96;--seq3:#1757ac;--seq4:#1b64be;--seq5:#2370cd;--seq6:#519ced;--seq7:#9dc8f7;--div-neg:#eb6263;--div-neg2:#7a3434;--div-mid:#383838;--div-pos2:#1b4f8f;--div-pos:#519ced;--trend:#6e6e6e;--accent:#338ced}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2c2c2c;--axis:#4a4a4a;--border:#2c2c2c;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;
+--seq1:#0e3d7e;--seq2:#0f4a96;--seq3:#1757ac;--seq4:#1b64be;--seq5:#2370cd;--seq6:#519ced;--seq7:#9dc8f7;--div-neg:#eb6263;--div-neg2:#7a3434;--div-mid:#383838;--div-pos2:#1b4f8f;--div-pos:#519ced;--trend:#6e6e6e;--accent:#338ced}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh}
+header{background:var(--surface-1);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:700}
+header .by{color:var(--text-secondary);font-size:12.5px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav button{background:none;border:1px solid transparent;color:var(--text-secondary);padding:7px 12px;border-radius:8px;font:inherit;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--surface-0);color:var(--text-primary);border-color:var(--border);font-weight:600}
+nav button:hover{color:var(--text-primary)}
+#theme{background:none;border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);padding:6px 10px;cursor:pointer;font:inherit}
+main{max-width:1180px;margin:0 auto;padding:20px 24px 40px}
+section[hidden]{display:none}
+h2{font-size:20px;margin:4px 0 4px}
+.lede{color:var(--text-secondary);margin:0 0 16px;max-width:820px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}.g32{grid-template-columns:3fr 2fr}
+@media (max-width:520px){.kpi .v{font-size:22px}header{padding:12px 16px}main{padding:16px 14px 30px}}
+@media (max-width:860px){.g4{grid-template-columns:1fr 1fr}.g2,.g32{grid-template-columns:1fr}}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.card h3{font-size:14.5px;margin:0 0 2px}
+.card .sub{color:var(--text-secondary);font-size:12.5px;margin:0 0 8px}
+.kpi .v{font-size:30px;font-weight:700;letter-spacing:-.5px}
+.kpi .l{color:var(--text-secondary);font-size:12.5px}
+.kpi .n{font-size:12px;color:var(--text-secondary);margin-top:4px}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.controls label{color:var(--text-secondary);font-size:12.5px}
+select{font:inherit;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:8px;padding:6px 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:4px 10px;cursor:pointer;font-size:12.5px;background:var(--surface-1);color:var(--text-secondary);user-select:none}
+.chip[aria-pressed="true"]{color:var(--text-primary);border-color:var(--text-secondary)}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--text-secondary);font-size:11px}
+svg .lab{fill:var(--text-primary);font-size:11.5px}
+.gridline{stroke:var(--grid);stroke-width:1}
+.axis{stroke:var(--axis);stroke-width:1}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 16px rgba(0,0,0,.12);opacity:0;transition:opacity .08s;z-index:10;max-width:260px}
+.tip b{font-weight:600}.tip .m{color:var(--text-secondary)}
+details{margin-top:10px}summary{color:var(--text-secondary);font-size:12.5px;cursor:pointer}
+table{border-collapse:collapse;font-size:12.5px;margin-top:8px;width:100%}
+th,td{border-bottom:1px solid var(--border);padding:4px 8px;text-align:right}th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:600}
+.tablewrap{max-height:260px;overflow:auto}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--text-secondary);margin:4px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend i.line{height:3px;border-radius:2px}
+.findings li{margin:0 0 10px}
+.q{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0 0 2px}
+.qa .card{display:flex;flex-direction:column}
+.qa .a{font-size:15px;font-weight:600;margin:6px 0 6px}
+.qa .ev{color:var(--text-secondary);font-size:12.5px;margin:0 0 10px;flex:1}
+.qa button{align-self:flex-start;background:none;border:1px solid var(--border);border-radius:8px;color:var(--accent);padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.answer{background:var(--surface-1);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin:0 0 16px;max-width:920px}
+.answer b{font-weight:600}
+.note{font-size:12px;color:var(--text-secondary)}
+footer{color:var(--text-secondary);font-size:12px;max-width:1180px;margin:0 auto;padding:0 24px 30px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <div><h1>Ghana Maize Yield Explorer</h1><div class="by">Jones Yaw Kwamehene · Agri-Climate Data Analyst</div></div>
+  <nav role="tablist" aria-label="Dashboard pages">
+    <button role="tab" data-p="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-p="regions" aria-selected="false">Regions</button>
+    <button role="tab" data-p="rain" aria-selected="false">Rainfall</button>
+    <button role="tab" data-p="gap" aria-selected="false">Yield gap</button>
+    <button role="tab" data-p="about" aria-selected="false">Findings &amp; method</button>
+  </nav>
+  <button id="theme" aria-label="Switch light or dark mode">Dark mode</button>
+</header>
+<main>
+
+<section id="overview">
+  <p class="q">Question 1</p><h2>How has Ghana's maize yield changed, and did growth come from more land or better yields?</h2>
+  <div class="answer" id="a1"></div>
+  <div class="grid g4" id="kpis"></div>
+  <h3 style="margin:22px 0 10px;font-size:15px">The four questions, answered</h3>
+  <div class="grid g4 qa" id="qa"></div>
+  <div class="grid g32" style="margin-top:16px">
+    <div class="card"><h3>Maize yield, 1961–2024</h3><p class="sub">Tonnes per hectare · dashed line is the long-term trend (1981–2024) · hover for values</p>
+      <div id="c-trend"></div>
+      <details><summary>View data table</summary><div class="tablewrap" id="t-trend"></div></details></div>
+    <div class="card"><h3>Where the extra maize came from</h3><p class="sub">Index, 1981–83 average = 100</p>
+      <div class="legend"><span><i class="line" style="background:var(--s1)"></i>Production</span><span><i class="line" style="background:var(--s2)"></i>Area harvested</span><span><i class="line" style="background:var(--s3)"></i>Yield</span></div>
+      <div id="c-index"></div>
+      <p class="note" id="n-index"></p></div>
+  </div>
+</section>
+
+<section id="regions" hidden>
+  <p class="q">Question 2</p><h2>Which regions get the highest and lowest yields?</h2>
+  <div class="answer" id="a2"></div>
+  <p class="lede">District data from MoFA SRID, 2013–2017, summed to Ghana's 10 regions as they were before 2018. Regional yield = total production ÷ total area.</p>
+  <div class="controls"><label for="yr">Year</label>
+    <select id="yr"><option value="all">2013–2017 average</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option></select>
+    <label for="metric">Show</label>
+    <select id="metric"><option value="yld">Yield (t/ha)</option><option value="prod">Production (tonnes)</option><option value="area">Area harvested (ha)</option></select></div>
+  <div class="grid g2">
+    <div class="card"><h3 id="map-title">Maize yield by region</h3><p class="sub">Darker = higher · hover a region</p><div id="c-map"></div><div id="map-key"></div></div>
+    <div class="card"><h3 id="rank-title">Ranking</h3><p class="sub">Blue = south (two rainy seasons) · orange = north (one season)</p><div id="c-rank"></div>
+      <details><summary>View data table</summary><div class="tablewrap" id="t-rank"></div></details></div>
+  </div>
+</section>
+
+<section id="rain" hidden>
+  <p class="q">Question 3</p><h2>How much does rainfall explain good and bad years?</h2>
+  <div class="answer" id="a3"></div>
+  <p class="lede">Each dot is a year. Yield is compared with its long-term trend, which removes the effect of better seeds, fertiliser and more farmers. Rainfall is the main-season total, weighted by where maize is grown.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Rainfall vs yield, 1981–2024</h3><p class="sub" id="rain-stat"></p><div id="c-scatter"></div></div>
+    <div class="card"><h3>Main-season rainfall by region</h3><p class="sub">% above or below the 1991–2020 normal · blue wetter, red drier</p>
+      <div class="controls"><label for="rreg">Region</label><select id="rreg"></select></div>
+      <div id="c-rainbars"></div>
+      <details><summary>View data table</summary><div class="tablewrap" id="t-rain"></div></details></div>
+  </div>
+</section>
+
+<section id="gap" hidden>
+  <p class="q">Question 4</p><h2>How big is Ghana's yield gap against its neighbours?</h2>
+  <div class="answer" id="a4"></div>
+  <p class="lede">FAOSTAT national yields. Ghana's 2022–2024 figures are marked by FAO as unofficial or imputed, so treat them as provisional.</p>
+  <div class="controls"><label>Compare with</label><div class="chips" id="chips"></div></div>
+  <div class="grid g32">
+    <div class="card"><h3>Maize yield over time</h3><p class="sub">Tonnes per hectare · hover for values</p><div id="c-gapline"></div></div>
+    <div class="card"><h3>Average yield, 2022–2024</h3><p class="sub">Tonnes per hectare</p><div id="c-gapbar"></div>
+      <details><summary>View data table</summary><div class="tablewrap" id="t-gap"></div></details></div>
+  </div>
+</section>
+
+<section id="about" hidden>
+  <h2>Findings &amp; method</h2>
+  <div class="grid g2">
+    <div class="card findings"><h3>Key findings</h3><ol id="findings" style="padding-left:18px;margin:10px 0 0"></ol></div>
+    <div class="card"><h3>Data and method</h3>
+      <ul style="padding-left:18px;margin:10px 0 0">
+        <li><b>FAOSTAT</b> national maize statistics, 1961–2024 (FAO, CC BY 4.0, via DataHub).</li>
+        <li><b>MoFA SRID</b> district maize estimates 2013–2017 (Ghana Open Data Initiative). 483 duplicate rows removed; totals then match FAOSTAT within 0.4% for 2013–2016.</li>
+        <li><b>CHIRPS</b> daily rainfall averaged over each region by NASA–USAID SERVIR ClimateSERV, summed to seasons: north May–Oct; south major Apr–Jul, minor Sep–Nov.</li>
+        <li><b>Boundaries</b>: geoBoundaries (CC BY 4.0), 16 regions merged to the 10 pre-2018 regions.</li>
+        <li>Long-term yield trend: quadratic fit, 1981–2024. National rainfall weighted by each region's share of maize area.</li>
+      </ul>
+      <h3 style="margin-top:16px">Limits</h3>
+      <ul style="padding-left:18px;margin:8px 0 0" class="note">
+        <li>Regional data covers only 2013–2017.</li><li>Ghana's 2022–2024 figures are provisional.</li>
+        <li>CHIRPS is a satellite estimate and ignores rainfall timing within a season.</li><li>Correlation is not causation.</li></ul>
+      <p class="note" style="margin-top:14px">Code and data: <a href="https://github.com/Jaytech9">github.com/Jaytech9</a></p></div>
+  </div>
+</section>
+</main>
+<footer>Sources: FAO FAOSTAT; MoFA SRID via data.gov.gh; CHIRPS (Climate Hazards Center, UCSB) via SERVIR ClimateSERV; geoBoundaries. FAO does not endorse this project. · Built by Jones Yaw Kwamehene, December 2026.</footer>
+<div class="tip" id="tip" role="status"></div>
+</div>
+<script>
+const D = {"national":[{"y":1961,"yld":0.954,"area":237000.0,"prod":226000.0,"prov":true,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1962,"yld":0.928,"area":237000.0,"prod":220000.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1963,"yld":0.904,"area":202340.0,"prod":182889.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1964,"yld":0.854,"area":202340.0,"prod":172728.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1965,"yld":1.206,"area":173277.0,"prod":209001.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1966,"yld":1.603,"area":250900.0,"prod":402100.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1967,"yld":1.164,"area":294600.0,"prod":342917.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1968,"yld":1.109,"area":271500.0,"prod":301056.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1969,"yld":1.105,"area":275182.0,"prod":304000.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1970,"yld":1.064,"area":452500.0,"prod":481600.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1971,"yld":1.076,"area":432600.0,"prod":465400.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1972,"yld":1.036,"area":388500.0,"prod":402400.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1973,"yld":1.052,"area":405500.0,"prod":426800.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1974,"yld":1.143,"area":424900.0,"prod":485700.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1975,"yld":1.074,"area":319700.0,"prod":343400.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1976,"yld":1.044,"area":274000.0,"prod":286000.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1977,"yld":1.07,"area":256000.0,"prod":274000.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1978,"yld":1.063,"area":205000.0,"prod":218000.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1979,"yld":1.062,"area":358000.0,"prod":380000.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1980,"yld":0.868,"area":440000.0,"prod":382000.0,"prov":false,"trend":null,"vt":null,"ra":null,"rm":null},{"y":1981,"yld":1.016,"area":372000.0,"prod":378000.0,"prov":false,"trend":1.032,"vt":-1.6,"ra":-4.2,"rm":658.0},{"y":1982,"yld":0.928,"area":373000.0,"prod":346000.0,"prov":false,"trend":1.043,"vt":-11.1,"ra":-11.6,"rm":611.0},{"y":1983,"yld":0.43,"area":400000.0,"prod":172000.0,"prov":false,"trend":1.055,"vt":-59.3,"ra":-19.4,"rm":552.0},{"y":1984,"yld":0.961,"area":724000.0,"prod":696000.0,"prov":false,"trend":1.069,"vt":-10.0,"ra":8.2,"rm":734.0},{"y":1985,"yld":1.009,"area":579000.0,"prod":584000.0,"prov":false,"trend":1.083,"vt":-6.9,"ra":13.8,"rm":780.0},{"y":1986,"yld":1.185,"area":472000.0,"prod":559100.0,"prov":false,"trend":1.099,"vt":7.8,"ra":-5.2,"rm":654.0},{"y":1987,"yld":1.091,"area":548000.0,"prod":597700.0,"prov":false,"trend":1.116,"vt":-2.3,"ra":-9.3,"rm":637.0},{"y":1988,"yld":1.391,"area":540000.0,"prod":751000.0,"prov":false,"trend":1.134,"vt":22.6,"ra":4.1,"rm":711.0},{"y":1989,"yld":1.261,"area":567000.0,"prod":715000.0,"prov":false,"trend":1.153,"vt":9.3,"ra":21.1,"rm":839.0},{"y":1990,"yld":1.189,"area":464800.0,"prod":552600.0,"prov":false,"trend":1.174,"vt":1.3,"ra":-11.0,"rm":615.0},{"y":1991,"yld":1.526,"area":610400.0,"prod":931500.0,"prov":false,"trend":1.196,"vt":27.6,"ra":26.7,"rm":865.0},{"y":1992,"yld":1.204,"area":606800.0,"prod":730600.0,"prov":false,"trend":1.219,"vt":-1.2,"ra":-8.7,"rm":626.0},{"y":1993,"yld":1.509,"area":636700.0,"prod":960900.0,"prov":false,"trend":1.243,"vt":21.4,"ra":-4.3,"rm":664.0},{"y":1994,"yld":1.493,"area":629400.0,"prod":939908.0,"prov":false,"trend":1.269,"vt":17.7,"ra":-6.5,"rm":657.0},{"y":1995,"yld":1.502,"area":688600.0,"prod":1034300.0,"prov":false,"trend":1.295,"vt":15.9,"ra":11.6,"rm":766.0},{"y":1996,"yld":1.515,"area":664950.0,"prod":1007610.0,"prov":false,"trend":1.323,"vt":14.5,"ra":7.7,"rm":746.0},{"y":1997,"yld":1.528,"area":651600.0,"prod":996000.0,"prov":false,"trend":1.353,"vt":13.0,"ra":14.0,"rm":778.0},{"y":1998,"yld":1.485,"area":696620.0,"prod":1034500.0,"prov":false,"trend":1.383,"vt":7.4,"ra":-5.1,"rm":657.0},{"y":1999,"yld":1.456,"area":696900.0,"prod":1014450.0,"prov":false,"trend":1.415,"vt":2.9,"ra":22.3,"rm":844.0},{"y":2000,"yld":1.458,"area":694700.0,"prod":1012700.0,"prov":false,"trend":1.447,"vt":0.7,"ra":0.1,"rm":692.0},{"y":2001,"yld":1.315,"area":713303.0,"prod":937973.0,"prov":false,"trend":1.481,"vt":-11.2,"ra":-2.1,"rm":671.0},{"y":2002,"yld":1.49,"area":939600.0,"prod":1400000.0,"prov":false,"trend":1.517,"vt":-1.8,"ra":16.6,"rm":789.0},{"y":2003,"yld":1.627,"area":791900.0,"prod":1288600.0,"prov":false,"trend":1.553,"vt":4.8,"ra":-0.4,"rm":697.0},{"y":2004,"yld":1.579,"area":732955.0,"prod":1157621.0,"prov":false,"trend":1.591,"vt":-0.7,"ra":-19.1,"rm":567.0},{"y":2005,"yld":1.561,"area":750000.0,"prod":1171000.0,"prov":false,"trend":1.63,"vt":-4.2,"ra":-11.0,"rm":616.0},{"y":2006,"yld":1.499,"area":793000.0,"prod":1189000.0,"prov":false,"trend":1.67,"vt":-10.2,"ra":-2.1,"rm":680.0},{"y":2007,"yld":1.544,"area":790070.0,"prod":1219600.0,"prov":false,"trend":1.711,"vt":-9.8,"ra":10.1,"rm":753.0},{"y":2008,"yld":1.737,"area":846260.0,"prod":1470080.0,"prov":false,"trend":1.754,"vt":-1.0,"ra":20.5,"rm":823.0},{"y":2009,"yld":1.697,"area":954430.0,"prod":1619590.0,"prov":false,"trend":1.798,"vt":-5.6,"ra":12.3,"rm":779.0},{"y":2010,"yld":1.887,"area":991669.0,"prod":1871695.0,"prov":false,"trend":1.843,"vt":2.4,"ra":2.4,"rm":717.0},{"y":2011,"yld":1.646,"area":1023177.0,"prod":1683984.0,"prov":false,"trend":1.889,"vt":-12.9,"ra":5.4,"rm":727.0},{"y":2012,"yld":1.871,"area":1042083.0,"prod":1949897.0,"prov":false,"trend":1.936,"vt":-3.4,"ra":-7.3,"rm":651.0},{"y":2013,"yld":1.724,"area":1023459.0,"prod":1764477.0,"prov":false,"trend":1.985,"vt":-13.2,"ra":-38.0,"rm":436.0},{"y":2014,"yld":1.729,"area":1019000.0,"prod":1762000.0,"prov":false,"trend":2.035,"vt":-15.0,"ra":-10.3,"rm":620.0},{"y":2015,"yld":1.922,"area":880250.0,"prod":1691644.0,"prov":false,"trend":2.086,"vt":-7.9,"ra":-19.7,"rm":567.0},{"y":2016,"yld":1.95,"area":883031.0,"prod":1721910.0,"prov":false,"trend":2.139,"vt":-8.8,"ra":-19.3,"rm":573.0},{"y":2017,"yld":2.011,"area":1000000.0,"prod":2011179.0,"prov":true,"trend":2.192,"vt":-8.3,"ra":2.7,"rm":696.0},{"y":2018,"yld":2.259,"area":1021000.0,"prod":2306384.0,"prov":false,"trend":2.247,"vt":0.5,"ra":-5.7,"rm":665.0},{"y":2019,"yld":2.531,"area":1150000.0,"prod":2911000.0,"prov":false,"trend":2.303,"vt":9.9,"ra":7.7,"rm":747.0},{"y":2020,"yld":2.583,"area":1189000.0,"prod":3071000.0,"prov":false,"trend":2.36,"vt":9.4,"ra":-0.5,"rm":690.0},{"y":2021,"yld":2.53,"area":1266000.0,"prod":3203000.0,"prov":false,"trend":2.419,"vt":4.6,"ra":-16.4,"rm":596.0},{"y":2022,"yld":2.504,"area":1300000.0,"prod":3255718.0,"prov":true,"trend":2.478,"vt":1.0,"ra":5.8,"rm":729.0},{"y":2023,"yld":2.753,"area":1300000.0,"prod":3579000.0,"prov":true,"trend":2.539,"vt":8.4,"ra":10.9,"rm":761.0},{"y":2024,"yld":2.772,"area":1368623.0,"prod":3794000.0,"prov":true,"trend":2.602,"vt":6.6,"ra":-8.1,"rm":644.0}],"fao":{"Africa":[[1961,1.044],[1962,1.111],[1963,1.109],[1964,0.98],[1965,1.027],[1966,1.073],[1967,1.369],[1968,1.075],[1969,1.141],[1970,1.138],[1971,1.348],[1972,1.379],[1973,1.065],[1974,1.46],[1975,1.421],[1976,1.386],[1977,1.509],[1978,1.538],[1979,1.399],[1980,1.558],[1981,1.85],[1982,1.467],[1983,1.157],[1984,1.202],[1985,1.499],[1986,1.449],[1987,1.341],[1988,1.507],[1989,1.693],[1990,1.513],[1991,1.493],[1992,1.136],[1993,1.557],[1994,1.602],[1995,1.393],[1996,1.715],[1997,1.621],[1998,1.591],[1999,1.746],[2000,1.806],[2001,1.729],[2002,1.758],[2003,1.613],[2004,1.738],[2005,1.702],[2006,1.782],[2007,1.728],[2008,1.874],[2009,2.005],[2010,2.023],[2011,1.873],[2012,1.987],[2013,1.901],[2014,2.087],[2015,1.953],[2016,1.885],[2017,2.153],[2018,1.984],[2019,2.018],[2020,2.167],[2021,2.219],[2022,2.188],[2023,2.144],[2024,2.07]],"Burkina Faso":[[1961,0.502],[1962,0.487],[1963,0.689],[1964,0.761],[1965,0.725],[1966,0.733],[1967,0.55],[1968,0.6],[1969,0.6],[1970,0.645],[1971,0.739],[1972,0.725],[1973,0.658],[1974,0.563],[1975,0.587],[1976,0.846],[1977,0.819],[1978,0.931],[1979,0.907],[1980,0.903],[1981,0.83],[1982,0.824],[1983,0.565],[1984,0.641],[1985,0.991],[1986,0.939],[1987,0.741],[1988,0.819],[1989,1.162],[1990,1.461],[1991,1.687],[1992,1.524],[1993,1.372],[1994,1.604],[1995,1.144],[1996,1.552],[1997,1.518],[1998,1.392],[1999,1.624],[2000,1.754],[2001,1.812],[2002,1.738],[2003,1.528],[2004,1.267],[2005,1.806],[2006,1.944],[2007,1.174],[2008,1.666],[2009,1.529],[2010,1.434],[2011,1.536],[2012,1.839],[2013,1.735],[2014,1.911],[2015,1.792],[2016,1.758],[2017,1.603],[2018,1.668],[2019,1.686],[2020,1.762],[2021,1.521],[2022,1.66],[2023,1.637],[2024,1.682]],"Côte d'Ivoire":[[1961,0.529],[1962,0.762],[1963,0.681],[1964,0.693],[1965,0.695],[1966,0.714],[1967,0.775],[1968,0.687],[1969,0.781],[1970,0.705],[1971,0.832],[1972,0.672],[1973,0.669],[1974,0.642],[1975,0.522],[1976,0.477],[1977,0.48],[1978,0.468],[1979,0.471],[1980,0.812],[1981,0.816],[1982,0.827],[1983,0.746],[1984,0.874],[1985,0.901],[1986,0.7],[1987,0.676],[1988,0.7],[1989,0.699],[1990,1.19],[1991,1.253],[1992,1.319],[1993,1.389],[1994,1.463],[1995,1.54],[1996,1.621],[1997,1.707],[1998,1.797],[1999,1.962],[2000,2.029],[2001,2.098],[2002,2.169],[2003,2.242],[2004,2.224],[2005,2.114],[2006,2.116],[2007,1.764],[2008,2.031],[2009,1.997],[2010,1.98],[2011,1.897],[2012,2.12],[2013,2.148],[2014,2.149],[2015,2.061],[2016,2.049],[2017,2.076],[2018,2.095],[2019,2.026],[2020,2.177],[2021,2.11],[2022,2.221],[2023,2.623],[2024,2.563]],"Ghana":[[1961,0.954],[1962,0.928],[1963,0.904],[1964,0.854],[1965,1.206],[1966,1.603],[1967,1.164],[1968,1.109],[1969,1.105],[1970,1.064],[1971,1.076],[1972,1.036],[1973,1.052],[1974,1.143],[1975,1.074],[1976,1.044],[1977,1.07],[1978,1.063],[1979,1.062],[1980,0.868],[1981,1.016],[1982,0.928],[1983,0.43],[1984,0.961],[1985,1.009],[1986,1.185],[1987,1.091],[1988,1.391],[1989,1.261],[1990,1.189],[1991,1.526],[1992,1.204],[1993,1.509],[1994,1.493],[1995,1.502],[1996,1.515],[1997,1.528],[1998,1.485],[1999,1.456],[2000,1.458],[2001,1.315],[2002,1.49],[2003,1.627],[2004,1.579],[2005,1.561],[2006,1.499],[2007,1.544],[2008,1.737],[2009,1.697],[2010,1.887],[2011,1.646],[2012,1.871],[2013,1.724],[2014,1.729],[2015,1.922],[2016,1.95],[2017,2.011],[2018,2.259],[2019,2.531],[2020,2.583],[2021,2.53],[2022,2.504],[2023,2.753],[2024,2.772]],"Nigeria":[[1961,0.805],[1962,0.885],[1963,1.024],[1964,0.76],[1965,0.826],[1966,0.852],[1967,0.817],[1968,1.028],[1969,0.915],[1970,0.996],[1971,1.046],[1972,0.573],[1973,0.648],[1974,0.912],[1975,1.372],[1976,1.197],[1977,1.066],[1978,1.268],[1979,1.148],[1980,1.316],[1981,1.644],[1982,1.378],[1983,0.971],[1984,1.139],[1985,1.173],[1986,1.268],[1987,1.353],[1988,1.64],[1989,1.395],[1990,1.13],[1991,1.13],[1992,1.118],[1993,1.185],[1994,1.272],[1995,1.267],[1996,1.326],[1997,1.251],[1998,1.32],[1999,1.6],[2000,1.3],[2001,1.4],[2002,1.49],[2003,1.5],[2004,1.6],[2005,1.66],[2006,1.818],[2007,1.705],[2008,1.957],[2009,2.196],[2010,1.85],[2011,1.627],[2012,1.512],[2013,1.462],[2014,1.7],[2015,1.719],[2016,1.784],[2017,1.664],[2018,1.672],[2019,1.857],[2020,2.051],[2021,2.054],[2022,2.233],[2023,1.939],[2024,2.03]],"Togo":[[1961,0.493],[1962,0.605],[1963,0.476],[1964,0.44],[1965,0.425],[1966,0.531],[1967,0.494],[1968,0.578],[1969,0.871],[1970,1.213],[1971,1.213],[1972,1.111],[1973,1.118],[1974,1.177],[1975,1.234],[1976,0.829],[1977,0.994],[1978,1.171],[1979,1.164],[1980,0.921],[1981,0.988],[1982,0.862],[1983,0.669],[1984,0.929],[1985,0.906],[1986,0.645],[1987,0.765],[1988,1.11],[1989,1.073],[1990,0.965],[1991,0.906],[1992,1.014],[1993,1.16],[1994,0.931],[1995,0.855],[1996,0.94],[1997,1.068],[1998,0.867],[1999,1.198],[2000,1.202],[2001,1.307],[2002,1.265],[2003,1.273],[2004,1.092],[2005,1.158],[2006,1.155],[2007,1.166],[2008,1.192],[2009,1.256],[2010,1.194],[2011,1.245],[2012,1.191],[2013,0.924],[2014,1.196],[2015,1.389],[2016,1.224],[2017,1.231],[2018,1.24],[2019,1.227],[2020,1.226],[2021,1.23],[2022,1.254],[2023,1.254],[2024,1.256]],"Western Africa":[[1961,0.741],[1962,0.768],[1963,0.823],[1964,0.724],[1965,0.765],[1966,0.838],[1967,0.782],[1968,0.852],[1969,0.857],[1970,0.926],[1971,0.945],[1972,0.696],[1973,0.758],[1974,0.885],[1975,0.996],[1976,0.912],[1977,0.846],[1978,0.916],[1979,0.853],[1980,0.935],[1981,1.015],[1982,0.958],[1983,0.78],[1984,0.975],[1985,1.06],[1986,1.119],[1987,1.154],[1988,1.348],[1989,1.229],[1990,1.118],[1991,1.163],[1992,1.127],[1993,1.205],[1994,1.26],[1995,1.265],[1996,1.317],[1997,1.299],[1998,1.317],[1999,1.512],[2000,1.346],[2001,1.389],[2002,1.444],[2003,1.508],[2004,1.542],[2005,1.587],[2006,1.657],[2007,1.556],[2008,1.705],[2009,1.923],[2010,1.723],[2011,1.563],[2012,1.575],[2013,1.525],[2014,1.665],[2015,1.723],[2016,1.775],[2017,1.749],[2018,1.774],[2019,1.853],[2020,2.018],[2021,1.935],[2022,2.063],[2023,1.862],[2024,1.979]]},"region_year":[{"r":"ASHANTI","y":2013,"yld":1.298,"area":155480.0,"prod":201786.0,"d":27},{"r":"ASHANTI","y":2014,"yld":1.39,"area":157727.0,"prod":219225.0,"d":27},{"r":"ASHANTI","y":2015,"yld":1.582,"area":128867.0,"prod":203812.0,"d":27},{"r":"ASHANTI","y":2016,"yld":1.646,"area":122256.0,"prod":201186.0,"d":27},{"r":"ASHANTI","y":2017,"yld":1.706,"area":127410.0,"prod":217391.0,"d":27},{"r":"BRONG AHAFO","y":2013,"yld":1.882,"area":247727.0,"prod":466208.0,"d":22},{"r":"BRONG AHAFO","y":2014,"yld":1.857,"area":244111.0,"prod":453326.0,"d":22},{"r":"BRONG AHAFO","y":2015,"yld":1.842,"area":215250.0,"prod":396511.0,"d":22},{"r":"BRONG AHAFO","y":2016,"yld":1.904,"area":213042.0,"prod":405641.0,"d":22},{"r":"BRONG AHAFO","y":2017,"yld":1.963,"area":224436.0,"prod":440594.0,"d":27},{"r":"CENTRAL","y":2013,"yld":1.585,"area":106056.0,"prod":168123.0,"d":17},{"r":"CENTRAL","y":2014,"yld":1.66,"area":107596.0,"prod":178563.0,"d":17},{"r":"CENTRAL","y":2015,"yld":2.209,"area":78735.0,"prod":173929.0,"d":17},{"r":"CENTRAL","y":2016,"yld":2.231,"area":78843.0,"prod":175890.0,"d":17},{"r":"CENTRAL","y":2017,"yld":2.433,"area":81885.0,"prod":199192.0,"d":17},{"r":"EASTERN","y":2013,"yld":2.269,"area":176268.0,"prod":399959.0,"d":21},{"r":"EASTERN","y":2014,"yld":2.314,"area":176801.0,"prod":409043.0,"d":21},{"r":"EASTERN","y":2015,"yld":2.657,"area":147940.0,"prod":393111.0,"d":21},{"r":"EASTERN","y":2016,"yld":2.701,"area":150723.0,"prod":407052.0,"d":21},{"r":"EASTERN","y":2017,"yld":2.84,"area":162500.0,"prod":461513.0,"d":26},{"r":"GREATER ACCRA","y":2013,"yld":1.229,"area":3671.0,"prod":4512.0,"d":10},{"r":"GREATER ACCRA","y":2014,"yld":1.116,"area":3750.0,"prod":4186.0,"d":10},{"r":"GREATER ACCRA","y":2015,"yld":1.083,"area":3750.0,"prod":4060.0,"d":10},{"r":"GREATER ACCRA","y":2016,"yld":1.204,"area":3062.0,"prod":3687.0,"d":10},{"r":"GREATER ACCRA","y":2017,"yld":1.318,"area":3276.0,"prod":4318.0,"d":10},{"r":"NORTHERN","y":2013,"yld":1.426,"area":119571.0,"prod":170512.0,"d":20},{"r":"NORTHERN","y":2014,"yld":1.386,"area":119013.0,"prod":164977.0,"d":20},{"r":"NORTHERN","y":2015,"yld":1.958,"area":90152.0,"prod":176562.0,"d":20},{"r":"NORTHERN","y":2016,"yld":1.969,"area":91108.0,"prod":179416.0,"d":20},{"r":"NORTHERN","y":2017,"yld":1.724,"area":143240.0,"prod":246934.0,"d":26},{"r":"UPPER EAST","y":2013,"yld":1.425,"area":45214.0,"prod":64434.0,"d":9},{"r":"UPPER EAST","y":2014,"yld":1.376,"area":43499.0,"prod":59867.0,"d":9},{"r":"UPPER EAST","y":2015,"yld":1.402,"area":43499.0,"prod":60980.0,"d":9},{"r":"UPPER EAST","y":2016,"yld":1.423,"area":43840.0,"prod":62383.0,"d":12},{"r":"UPPER EAST","y":2017,"yld":1.816,"area":52688.0,"prod":95677.0,"d":13},{"r":"UPPER WEST","y":2013,"yld":1.821,"area":67123.0,"prod":122254.0,"d":9},{"r":"UPPER WEST","y":2014,"yld":1.715,"area":60840.0,"prod":104338.0,"d":9},{"r":"UPPER WEST","y":2015,"yld":1.859,"area":60840.0,"prod":113125.0,"d":9},{"r":"UPPER WEST","y":2016,"yld":1.894,"area":60963.0,"prod":115439.0,"d":11},{"r":"UPPER WEST","y":2017,"yld":1.945,"area":67059.0,"prod":130446.0,"d":11},{"r":"VOLTA","y":2013,"yld":1.721,"area":48965.0,"prod":84262.0,"d":18},{"r":"VOLTA","y":2014,"yld":1.868,"area":53452.0,"prod":99866.0,"d":18},{"r":"VOLTA","y":2015,"yld":1.794,"area":53452.0,"prod":95871.0,"d":18},{"r":"VOLTA","y":2016,"yld":1.879,"area":52275.0,"prod":98223.0,"d":18},{"r":"VOLTA","y":2017,"yld":1.98,"area":58820.0,"prod":116444.0,"d":25},{"r":"WESTERN","y":2013,"yld":1.544,"area":53386.0,"prod":82430.0,"d":17},{"r":"WESTERN","y":2014,"yld":1.302,"area":57765.0,"prod":75185.0,"d":17},{"r":"WESTERN","y":2015,"yld":1.276,"area":57765.0,"prod":73681.0,"d":17},{"r":"WESTERN","y":2016,"yld":1.485,"area":49170.0,"prod":72994.0,"d":17},{"r":"WESTERN","y":2017,"yld":1.496,"area":48977.0,"prod":73288.0,"d":22}],"rain":{"ASHANTI":[[1981,575.0,-8.4],[1982,541.0,-14.0],[1983,534.0,-15.1],[1984,707.0,12.6],[1985,756.0,20.4],[1986,621.0,-1.2],[1987,583.0,-7.2],[1988,663.0,5.5],[1989,724.0,15.1],[1990,520.0,-17.2],[1991,766.0,21.9],[1992,575.0,-8.5],[1993,615.0,-2.2],[1994,594.0,-5.4],[1995,668.0,6.3],[1996,619.0,-1.6],[1997,775.0,23.3],[1998,594.0,-5.4],[1999,774.0,23.2],[2000,652.0,3.8],[2001,620.0,-1.3],[2002,801.0,27.5],[2003,596.0,-5.2],[2004,480.0,-23.6],[2005,565.0,-10.1],[2006,600.0,-4.5],[2007,786.0,25.2],[2008,792.0,26.0],[2009,716.0,14.0],[2010,604.0,-3.8],[2011,693.0,10.2],[2012,517.0,-17.7],[2013,367.0,-41.6],[2014,595.0,-5.4],[2015,494.0,-21.4],[2016,437.0,-30.5],[2017,662.0,5.4],[2018,611.0,-2.7],[2019,671.0,6.8],[2020,611.0,-2.8],[2021,451.0,-28.2],[2022,677.0,7.8],[2023,728.0,15.8],[2024,547.0,-13.0]],"BRONG AHAFO":[[1981,486.0,-14.4],[1982,489.0,-14.0],[1983,487.0,-14.3],[1984,644.0,13.3],[1985,673.0,18.5],[1986,592.0,4.3],[1987,517.0,-9.0],[1988,622.0,9.5],[1989,715.0,25.8],[1990,535.0,-5.9],[1991,778.0,36.8],[1992,566.0,-0.3],[1993,543.0,-4.4],[1994,495.0,-12.8],[1995,610.0,7.4],[1996,609.0,7.2],[1997,661.0,16.3],[1998,565.0,-0.6],[1999,664.0,16.9],[2000,616.0,8.4],[2001,586.0,3.2],[2002,697.0,22.7],[2003,564.0,-0.6],[2004,462.0,-18.7],[2005,529.0,-6.8],[2006,541.0,-4.7],[2007,652.0,14.7],[2008,687.0,20.9],[2009,591.0,4.0],[2010,611.0,7.5],[2011,612.0,7.7],[2012,519.0,-8.7],[2013,339.0,-40.3],[2014,485.0,-14.6],[2015,406.0,-28.5],[2016,430.0,-24.4],[2017,555.0,-2.3],[2018,502.0,-11.7],[2019,613.0,7.8],[2020,556.0,-2.1],[2021,462.0,-18.6],[2022,561.0,-1.3],[2023,620.0,9.0],[2024,442.0,-22.2]],"CENTRAL":[[1981,699.0,6.3],[1982,685.0,4.2],[1983,468.0,-28.8],[1984,750.0,14.1],[1985,714.0,8.6],[1986,536.0,-18.4],[1987,501.0,-23.8],[1988,691.0,5.1],[1989,777.0,18.2],[1990,506.0,-23.0],[1991,896.0,36.2],[1992,601.0,-8.5],[1993,620.0,-5.8],[1994,605.0,-8.0],[1995,808.0,22.9],[1996,776.0,18.0],[1997,857.0,30.4],[1998,587.0,-10.8],[1999,826.0,25.6],[2000,608.0,-7.6],[2001,695.0,5.7],[2002,836.0,27.2],[2003,618.0,-6.0],[2004,481.0,-26.9],[2005,571.0,-13.2],[2006,646.0,-1.7],[2007,636.0,-3.3],[2008,845.0,28.5],[2009,802.0,21.9],[2010,636.0,-3.3],[2011,638.0,-3.0],[2012,564.0,-14.2],[2013,386.0,-41.3],[2014,640.0,-2.6],[2015,550.0,-16.3],[2016,481.0,-26.9],[2017,750.0,14.1],[2018,528.0,-19.6],[2019,636.0,-3.3],[2020,603.0,-8.3],[2021,439.0,-33.3],[2022,764.0,16.3],[2023,779.0,18.5],[2024,660.0,0.5]],"EASTERN":[[1981,703.0,13.3],[1982,526.0,-15.3],[1983,503.0,-19.0],[1984,742.0,19.5],[1985,745.0,19.9],[1986,558.0,-10.2],[1987,520.0,-16.3],[1988,668.0,7.5],[1989,745.0,20.0],[1990,572.0,-8.0],[1991,812.0,30.7],[1992,553.0,-10.9],[1993,583.0,-6.2],[1994,537.0,-13.5],[1995,789.0,27.0],[1996,643.0,3.5],[1997,717.0,15.5],[1998,574.0,-7.7],[1999,806.0,29.7],[2000,567.0,-8.6],[2001,610.0,-1.9],[2002,770.0,23.9],[2003,576.0,-7.3],[2004,454.0,-27.0],[2005,512.0,-17.6],[2006,617.0,-0.7],[2007,715.0,15.1],[2008,818.0,31.8],[2009,706.0,13.7],[2010,567.0,-8.7],[2011,670.0,7.9],[2012,547.0,-11.9],[2013,334.0,-46.2],[2014,553.0,-11.0],[2015,470.0,-24.4],[2016,469.0,-24.6],[2017,774.0,24.6],[2018,550.0,-11.4],[2019,693.0,11.5],[2020,649.0,4.5],[2021,450.0,-27.5],[2022,685.0,10.3],[2023,712.0,14.6],[2024,607.0,-2.2]],"GREATER ACCRA":[[1981,625.0,25.3],[1982,538.0,7.8],[1983,340.0,-32.0],[1984,502.0,0.7],[1985,464.0,-7.0],[1986,356.0,-28.6],[1987,294.0,-41.2],[1988,612.0,22.5],[1989,629.0,26.1],[1990,433.0,-13.3],[1991,789.0,58.0],[1992,406.0,-18.8],[1993,440.0,-11.7],[1994,391.0,-21.7],[1995,692.0,38.5],[1996,634.0,27.1],[1997,639.0,28.0],[1998,368.0,-26.3],[1999,573.0,14.8],[2000,380.0,-23.9],[2001,512.0,2.6],[2002,585.0,17.3],[2003,513.0,2.8],[2004,355.0,-28.9],[2005,377.0,-24.4],[2006,488.0,-2.2],[2007,564.0,12.9],[2008,714.0,43.0],[2009,645.0,29.1],[2010,532.0,6.5],[2011,548.0,9.8],[2012,404.0,-19.1],[2013,267.0,-46.6],[2014,440.0,-11.8],[2015,394.0,-21.1],[2016,348.0,-30.4],[2017,595.0,19.2],[2018,336.0,-32.7],[2019,551.0,10.3],[2020,498.0,-0.3],[2021,357.0,-28.4],[2022,635.0,27.1],[2023,597.0,19.5],[2024,514.0,3.1]],"NORTHERN":[[1981,905.0,-4.7],[1982,771.0,-18.8],[1983,687.0,-27.7],[1984,892.0,-6.0],[1985,1046.0,10.2],[1986,903.0,-4.8],[1987,1020.0,7.4],[1988,902.0,-4.9],[1989,1258.0,32.6],[1990,881.0,-7.2],[1991,1139.0,20.0],[1992,770.0,-18.8],[1993,918.0,-3.3],[1994,967.0,1.9],[1995,1003.0,5.7],[1996,1024.0,7.8],[1997,961.0,1.2],[1998,916.0,-3.5],[1999,1120.0,18.0],[2000,1002.0,5.5],[2001,792.0,-16.6],[2002,856.0,-9.8],[2003,1024.0,7.8],[2004,879.0,-7.4],[2005,864.0,-8.9],[2006,941.0,-0.9],[2007,961.0,1.2],[2008,1027.0,8.2],[2009,1106.0,16.5],[2010,1137.0,19.8],[2011,1036.0,9.2],[2012,1024.0,7.9],[2013,636.0,-33.0],[2014,821.0,-13.5],[2015,830.0,-12.5],[2016,968.0,1.9],[2017,777.0,-18.1],[2018,1035.0,9.0],[2019,1019.0,7.3],[2020,926.0,-2.5],[2021,1035.0,9.0],[2022,896.0,-5.6],[2023,934.0,-1.7],[2024,906.0,-4.5]],"UPPER EAST":[[1981,754.0,-17.1],[1982,751.0,-17.4],[1983,713.0,-21.6],[1984,664.0,-27.1],[1985,931.0,2.4],[1986,844.0,-7.3],[1987,922.0,1.3],[1988,828.0,-9.0],[1989,1054.0,15.9],[1990,727.0,-20.1],[1991,986.0,8.4],[1992,858.0,-5.7],[1993,902.0,-0.8],[1994,1055.0,16.0],[1995,857.0,-5.8],[1996,983.0,8.0],[1997,823.0,-9.5],[1998,944.0,3.7],[1999,1052.0,15.6],[2000,844.0,-7.2],[2001,817.0,-10.2],[2002,756.0,-16.9],[2003,1055.0,15.9],[2004,838.0,-7.8],[2005,855.0,-6.0],[2006,889.0,-2.3],[2007,938.0,3.1],[2008,876.0,-3.7],[2009,1000.0,10.0],[2010,1010.0,11.0],[2011,948.0,4.2],[2012,955.0,5.0],[2013,698.0,-23.3],[2014,732.0,-19.5],[2015,910.0,0.0],[2016,892.0,-2.0],[2017,765.0,-15.9],[2018,1018.0,11.9],[2019,1014.0,11.5],[2020,1025.0,12.7],[2021,950.0,4.5],[2022,934.0,2.7],[2023,901.0,-1.0],[2024,989.0,8.7]],"UPPER WEST":[[1981,687.0,-24.4],[1982,838.0,-7.8],[1983,647.0,-28.8],[1984,774.0,-14.9],[1985,951.0,4.7],[1986,880.0,-3.2],[1987,926.0,1.9],[1988,828.0,-8.9],[1989,1020.0,12.2],[1990,801.0,-11.8],[1991,950.0,4.5],[1992,795.0,-12.5],[1993,914.0,0.6],[1994,958.0,5.5],[1995,915.0,0.7],[1996,937.0,3.1],[1997,883.0,-2.8],[1998,840.0,-7.6],[1999,1058.0,16.4],[2000,882.0,-2.9],[2001,868.0,-4.5],[2002,868.0,-4.5],[2003,1050.0,15.6],[2004,849.0,-6.6],[2005,776.0,-14.6],[2006,991.0,9.1],[2007,821.0,-9.6],[2008,939.0,3.3],[2009,942.0,3.7],[2010,1012.0,11.4],[2011,871.0,-4.1],[2012,967.0,6.4],[2013,688.0,-24.2],[2014,788.0,-13.2],[2015,914.0,0.6],[2016,934.0,2.8],[2017,702.0,-22.7],[2018,1070.0,17.7],[2019,1118.0,23.1],[2020,954.0,5.0],[2021,1065.0,17.2],[2022,951.0,4.7],[2023,915.0,0.7],[2024,957.0,5.3]],"VOLTA":[[1981,681.0,11.4],[1982,507.0,-17.0],[1983,544.0,-11.0],[1984,671.0,9.8],[1985,720.0,17.7],[1986,560.0,-8.4],[1987,482.0,-21.1],[1988,701.0,14.6],[1989,742.0,21.4],[1990,618.0,1.1],[1991,803.0,31.4],[1992,554.0,-9.4],[1993,526.0,-13.9],[1994,519.0,-15.0],[1995,724.0,18.5],[1996,691.0,13.0],[1997,638.0,4.3],[1998,581.0,-4.9],[1999,766.0,25.4],[2000,556.0,-9.0],[2001,552.0,-9.7],[2002,721.0,17.9],[2003,587.0,-4.0],[2004,537.0,-12.2],[2005,547.0,-10.6],[2006,596.0,-2.4],[2007,695.0,13.7],[2008,711.0,16.3],[2009,702.0,14.8],[2010,589.0,-3.6],[2011,634.0,3.7],[2012,588.0,-3.7],[2013,414.0,-32.3],[2014,512.0,-16.2],[2015,457.0,-25.2],[2016,534.0,-12.6],[2017,715.0,17.0],[2018,540.0,-11.7],[2019,689.0,12.7],[2020,658.0,7.6],[2021,540.0,-11.6],[2022,712.0,16.4],[2023,685.0,12.0],[2024,571.0,-6.5]],"WESTERN":[[1981,750.0,-2.4],[1982,842.0,9.7],[1983,654.0,-14.8],[1984,897.0,16.8],[1985,710.0,-7.6],[1986,645.0,-16.0],[1987,658.0,-14.3],[1988,756.0,-1.6],[1989,884.0,15.1],[1990,643.0,-16.3],[1991,892.0,16.1],[1992,664.0,-13.6],[1993,748.0,-2.6],[1994,768.0,-0.0],[1995,830.0,8.0],[1996,983.0,27.9],[1997,943.0,22.7],[1998,668.0,-13.0],[1999,1030.0,34.0],[2000,793.0,3.2],[2001,828.0,7.8],[2002,1005.0,30.8],[2003,748.0,-2.7],[2004,553.0,-28.0],[2005,674.0,-12.3],[2006,726.0,-5.5],[2007,798.0,3.9],[2008,964.0,25.5],[2009,945.0,23.0],[2010,705.0,-8.2],[2011,727.0,-5.3],[2012,690.0,-10.1],[2013,516.0,-32.8],[2014,836.0,8.8],[2015,624.0,-18.8],[2016,534.0,-30.5],[2017,808.0,5.2],[2018,668.0,-13.0],[2019,699.0,-9.0],[2020,680.0,-11.6],[2021,545.0,-29.1],[2022,887.0,15.5],[2023,999.0,30.1],[2024,715.0,-6.9]]},"zone":{"ASHANTI":"South (bimodal)","BRONG AHAFO":"South (bimodal)","CENTRAL":"South (bimodal)","EASTERN":"South (bimodal)","GREATER ACCRA":"South (bimodal)","NORTHERN":"North (unimodal)","UPPER EAST":"North (unimodal)","UPPER WEST":"North (unimodal)","VOLTA":"South (bimodal)","WESTERN":"South (bimodal)"},"summary":[{"r":"EASTERN","yld":2.543,"share":23.2,"chg":25.2,"prod":2070678.0,"area":814232.0},{"r":"CENTRAL","yld":1.977,"share":10.0,"chg":53.5,"prod":895697.0,"area":453115.0},{"r":"BRONG AHAFO","yld":1.889,"share":24.2,"chg":4.3,"prod":2162281.0,"area":1144566.0},{"r":"VOLTA","yld":1.853,"share":5.5,"chg":15.0,"prod":494667.0,"area":266965.0},{"r":"UPPER WEST","yld":1.848,"share":6.6,"chg":6.8,"prod":585602.0,"area":316824.0},{"r":"NORTHERN","yld":1.667,"share":10.5,"chg":20.9,"prod":938402.0,"area":563084.0},{"r":"ASHANTI","yld":1.508,"share":11.7,"chg":31.5,"prod":1043399.0,"area":691740.0},{"r":"UPPER EAST","yld":1.501,"share":3.8,"chg":27.4,"prod":343341.0,"area":228740.0},{"r":"WESTERN","yld":1.414,"share":4.2,"chg":-3.1,"prod":377579.0,"area":267063.0},{"r":"GREATER ACCRA","yld":1.186,"share":0.2,"chg":7.2,"prod":20763.0,"area":17509.0}],"gap":[["Togo",1.255],["Burkina Faso",1.659],["Western Africa",1.966],["Nigeria",2.069],["Africa",2.133],["Côte d'Ivoire",2.475],["Ghana",2.678]],"K":{"production_multiple_1981_83_to_2022_24":11.9,"area_multiple":3.5,"yield_multiple":3.4,"share_of_growth_from_area_pct":50,"share_of_growth_from_yield_pct":50,"yield_2022_24":2.68,"yield_1981_83":0.79,"yield_1961_63":0.93,"yield_growth_pct_per_year_2000_2024":2.9,"national_yield_2013_2017_srid":1.88,"top_region":"Eastern","top_region_yield":2.54,"bottom_region":"Greater Accra","bottom_region_yield":1.19,"top_vs_bottom_multiple":2.1,"national_rain_yield_r":0.41,"national_rain_yield_p":0.0057,"national_r2_pct":17,"national_slope_yield_pct_per_10pct_rain":4.2,"national_r_without_1983":0.36,"national_p_without_1983":0.017,"national_spearman":0.37,"n_years":44,"regional_zone_stats":{"North (unimodal)":{"r":0.03,"p":0.912,"n":15,"slope_per_10pct":0.24},"South (bimodal)":{"r":-0.09,"p":0.59,"n":35,"slope_per_10pct":-0.34}},"regional_common_drift_pct_per_year":4.6,"gap_vs_togo_pct":113,"gap_vs_burkina_faso_pct":61,"gap_vs_western_africa_pct":36,"gap_vs_nigeria_pct":29,"gap_vs_africa_pct":26,"gap_vs_côte_divoire_pct":8,"ghana_yield_2022_24_fao":2.68,"ghana_vs_africa_2000_02_pct":-19},"polys":{"WESTERN":[[-2.159,6.129],[-1.837,5.876],[-1.804,5.773],[-1.839,5.617],[-1.661,5.606],[-1.607,5.552],[-1.616,5.445],[-1.448,5.283],[-1.439,5.249],[-1.575,5.162],[-1.644,4.971],[-1.974,4.76],[-2.092,4.739],[-2.334,4.926],[-3.104,5.09],[-3.069,5.134],[-2.757,5.102],[-2.724,5.141],[-2.785,5.29],[-2.724,5.388],[-2.775,5.616],[-2.858,5.657],[-2.934,5.62],[-2.954,5.716],[-3.026,5.709],[-3.02,5.857],[-3.103,6.153],[-3.176,6.253],[-3.261,6.623],[-3.209,6.732],[-3.232,6.822],[-3.11,7.016],[-3.074,6.933],[-2.904,6.903],[-2.84,6.63],[-2.654,6.572],[-2.529,6.395],[-2.425,6.388],[-2.408,6.347],[-2.344,6.496],[-2.255,6.485],[-2.219,6.338],[-2.155,6.354],[-2.077,6.284],[-2.177,6.215],[-2.159,6.129]],"BRONG AHAFO":[[-2.455,6.391],[-2.529,6.395],[-2.654,6.572],[-2.84,6.63],[-2.904,6.903],[-3.074,6.933],[-3.11,7.016],[-3.032,7.072],[-2.953,7.238],[-2.922,7.612],[-2.781,7.952],[-2.747,7.923],[-2.68,8.02],[-2.605,8.03],[-2.627,8.124],[-2.493,8.206],[-2.584,8.787],[-2.417,8.623],[-2.284,8.295],[-2.129,8.148],[-1.961,8.169],[-1.896,8.261],[-1.792,8.225],[-1.748,8.259],[-1.77,8.323],[-1.869,8.333],[-1.908,8.397],[-1.846,8.66],[-1.732,8.627],[-1.657,8.695],[-1.528,8.681],[-1.485,8.76],[-1.41,8.775],[-1.212,8.669],[-1.133,8.681],[-1.146,8.551],[-1.259,8.455],[-1.28,8.309],[-1.157,8.089],[-1.158,7.999],[-1.016,8.018],[-1.069,8.129],[-1.022,8.261],[-0.979,8.227],[-0.862,8.272],[-0.858,8.329],[-0.741,8.336],[-0.542,8.188],[-0.319,8.13],[-0.215,8.031],[-0.153,8.031],[-0.126,7.788],[0.004,7.742],[0.009,7.578],[0.091,7.429],[0.208,7.351],[0.182,7.18],[-0.2,7.184],[-0.289,7.284],[-0.599,7.349],[-0.689,7.541],[-0.785,7.498],[-1.025,7.534],[-1.081,7.478],[-1.226,7.457],[-1.302,7.483],[-1.347,7.621],[-1.529,7.482],[-1.527,7.389],[-1.637,7.335],[-1.755,7.336],[-1.824,7.388],[-1.836,7.468],[-2.107,7.464],[-2.147,7.342],[-1.858,7.227],[-1.867,7.143],[-2.049,7.027],[-2.263,7.031],[-2.385,6.839],[-2.247,6.812],[-2.298,6.706],[-2.421,6.681],[-2.377,6.54],[-2.455,6.391]],"NORTHERN":[[-0.354,8.166],[-0.542,8.188],[-0.741,8.336],[-0.827,8.336],[-0.878,8.264],[-1.04,8.243],[-1.069,8.129],[-1.016,8.018],[-1.158,7.999],[-1.157,8.089],[-1.28,8.309],[-1.259,8.455],[-1.146,8.551],[-1.133,8.681],[-1.212,8.669],[-1.41,8.775],[-1.485,8.76],[-1.528,8.681],[-1.657,8.695],[-1.737,8.627],[-1.855,8.654],[-1.908,8.397],[-1.869,8.333],[-1.77,8.323],[-1.748,8.259],[-1.792,8.225],[-1.896,8.261],[-1.961,8.169],[-2.136,8.153],[-2.284,8.295],[-2.417,8.623],[-2.63,8.794],[-2.597,8.828],[-2.654,9.008],[-2.78,9.063],[-2.773,9.143],[-2.657,9.257],[-2.721,9.314],[-2.673,9.388],[-2.685,9.488],[-2.771,9.575],[-2.75,9.648],[-2.595,9.671],[-2.512,9.767],[-2.276,9.809],[-2.078,9.691],[-1.962,9.725],[-1.913,9.636],[-1.729,9.689],[-1.68,9.74],[-1.667,10.008],[-1.517,10.076],[-1.638,10.177],[-1.438,10.47],[-1.375,10.465],[-1.382,10.39],[-1.248,10.274],[-1.226,10.391],[-1.01,10.537],[-0.913,10.527],[-0.922,10.482],[-0.791,10.652],[-0.712,10.64],[-0.717,10.533],[-0.674,10.525],[-0.516,10.56],[-0.499,10.623],[-0.261,10.631],[-0.089,10.714],[-0.059,10.632],[0.143,10.526],[0.19,10.404],[0.284,10.422],[0.316,10.311],[0.397,10.313],[0.353,10.099],[0.418,10.058],[0.36,10.028],[0.387,9.937],[0.319,9.728],[0.351,9.675],[0.263,9.657],[0.296,9.596],[0.356,9.625],[0.384,9.591],[0.24,9.575],[0.243,9.525],[0.311,9.507],[0.227,9.478],[0.276,9.427],[0.359,9.499],[0.457,9.498],[0.567,9.406],[0.456,9.044],[0.528,8.878],[0.491,8.8],[0.379,8.792],[0.401,8.757],[0.359,8.719],[0.166,8.773],[0.137,8.653],[0.172,8.595],[0.107,8.587],[0.085,8.529],[0.123,8.474],[0.078,8.457],[0.119,8.38],[0.246,8.399],[0.183,8.33],[0.182,8.246],[0.111,8.232],[-0.059,8.352],[-0.169,8.231],[-0.369,8.231],[-0.354,8.166]],"VOLTA":[[0.644,7.401],[0.597,7.006],[0.521,6.971],[0.566,6.921],[0.532,6.828],[0.65,6.738],[0.657,6.608],[0.741,6.584],[0.712,6.529],[0.75,6.444],[0.893,6.333],[1.003,6.335],[1.083,6.17],[1.199,6.169],[1.2,6.112],[1.052,6.013],[0.915,5.784],[0.645,5.781],[0.519,5.993],[0.327,5.934],[0.283,6.091],[0.175,6.094],[0.078,6.157],[0.106,6.23],[0.059,6.303],[0.124,6.423],[0.075,6.558],[0.211,6.729],[0.155,7.042],[0.208,7.351],[0.091,7.429],[0.009,7.578],[0.004,7.742],[-0.126,7.788],[-0.135,7.949],[-0.174,7.957],[-0.142,8.018],[-0.385,8.153],[-0.349,8.202],[-0.391,8.211],[-0.169,8.231],[-0.059,8.352],[0.111,8.232],[0.187,8.249],[0.183,8.33],[0.246,8.399],[0.119,8.38],[0.078,8.457],[0.123,8.474],[0.085,8.529],[0.107,8.587],[0.172,8.595],[0.137,8.653],[0.169,8.775],[0.282,8.724],[0.383,8.74],[0.47,8.596],[0.645,8.494],[0.73,8.341],[0.731,8.287],[0.589,8.202],[0.627,7.704],[0.518,7.592],[0.536,7.426],[0.644,7.401]],"EASTERN":[[-0.287,7.182],[0.182,7.18],[0.155,7.042],[0.211,6.729],[0.075,6.558],[0.124,6.423],[0.059,6.299],[0.106,6.23],[0.078,6.157],[0.175,6.094],[0.271,6.101],[0.29,6.006],[0.164,6.025],[0.052,5.981],[-0.091,5.837],[-0.383,5.743],[-0.462,5.79],[-0.499,5.725],[-1.121,5.783],[-1.245,5.916],[-1.247,5.991],[-1.132,6.328],[-0.898,6.613],[-0.963,6.732],[-0.792,6.801],[-0.621,7.053],[-0.463,7.061],[-0.287,7.182]],"CENTRAL":[[-2.159,6.129],[-2.177,6.215],[-2.016,6.299],[-2.025,6.133],[-1.914,6.011],[-1.808,6.033],[-1.77,5.961],[-1.67,5.915],[-1.53,5.939],[-1.476,5.855],[-1.465,5.905],[-1.377,5.935],[-1.297,5.885],[-1.244,5.914],[-1.095,5.771],[-0.554,5.749],[-0.499,5.725],[-0.388,5.482],[-0.809,5.215],[-1.087,5.195],[-1.241,5.103],[-1.594,5.032],[-1.575,5.162],[-1.439,5.249],[-1.448,5.283],[-1.616,5.445],[-1.607,5.552],[-1.661,5.606],[-1.839,5.617],[-1.804,5.773],[-1.837,5.876],[-2.159,6.129]],"ASHANTI":[[-2.077,6.284],[-2.155,6.354],[-2.219,6.338],[-2.255,6.485],[-2.344,6.496],[-2.408,6.347],[-2.448,6.432],[-2.377,6.54],[-2.421,6.681],[-2.298,6.706],[-2.247,6.812],[-2.385,6.839],[-2.263,7.031],[-2.049,7.027],[-1.867,7.143],[-1.858,7.227],[-2.147,7.342],[-2.107,7.464],[-1.836,7.468],[-1.824,7.388],[-1.755,7.336],[-1.637,7.335],[-1.527,7.389],[-1.529,7.482],[-1.393,7.618],[-1.317,7.591],[-1.302,7.483],[-1.226,7.457],[-1.081,7.478],[-1.025,7.534],[-0.785,7.498],[-0.689,7.541],[-0.599,7.349],[-0.289,7.284],[-0.2,7.184],[-0.287,7.182],[-0.463,7.061],[-0.621,7.053],[-0.792,6.801],[-0.963,6.732],[-0.898,6.613],[-1.132,6.328],[-1.262,5.891],[-1.377,5.935],[-1.465,5.905],[-1.476,5.855],[-1.53,5.939],[-1.67,5.915],[-1.77,5.961],[-1.808,6.033],[-1.914,6.011],[-2.025,6.133],[-2.01,6.293],[-2.077,6.284]],"UPPER WEST":[[-1.517,10.076],[-1.667,10.008],[-1.68,9.74],[-1.729,9.689],[-1.913,9.636],[-1.962,9.725],[-2.078,9.691],[-2.276,9.809],[-2.512,9.767],[-2.595,9.671],[-2.75,9.648],[-2.79,9.747],[-2.726,9.831],[-2.798,10.187],[-2.756,10.246],[-2.85,10.319],[-2.773,10.423],[-2.866,10.454],[-2.941,10.617],[-2.906,10.686],[-2.938,10.722],[-2.817,10.925],[-2.834,11.007],[-1.75,10.972],[-1.426,11.021],[-1.459,10.849],[-1.573,10.667],[-1.567,10.599],[-1.457,10.533],[-1.438,10.47],[-1.638,10.177],[-1.517,10.076]],"UPPER EAST":[[-0.089,10.714],[-0.261,10.631],[-0.499,10.623],[-0.516,10.56],[-0.674,10.525],[-0.717,10.533],[-0.712,10.64],[-0.791,10.652],[-0.922,10.482],[-0.913,10.527],[-1.01,10.537],[-1.226,10.391],[-1.248,10.274],[-1.382,10.39],[-1.375,10.465],[-1.446,10.469],[-1.457,10.533],[-1.567,10.599],[-1.573,10.667],[-1.459,10.849],[-1.426,11.021],[-0.917,11.002],[-0.893,10.962],[-0.827,11.006],[-0.684,10.997],[-0.618,10.911],[-0.568,10.992],[-0.438,11.03],[-0.428,11.114],[-0.372,11.123],[-0.359,11.07],[-0.271,11.126],[-0.275,11.175],[-0.095,11.086],[-0.015,11.113],[0.024,11.063],[0.034,10.979],[-0.089,10.714]],"GREATER ACCRA":[[-0.499,5.725],[-0.462,5.79],[-0.383,5.743],[-0.091,5.837],[0.052,5.981],[0.23,6.035],[0.324,5.991],[0.327,5.934],[0.519,5.993],[0.672,5.774],[0.257,5.769],[0.068,5.694],[0.011,5.622],[-0.388,5.482],[-0.499,5.725]]}};
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle($('.viz-root')).getPropertyValue(v).trim();
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const fmt = (v, d = 2) => v == null ? '–' : Number(v).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+const title = s => s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+const tip = $('#tip');
+function showTip(html, ev) { tip.innerHTML = html; tip.style.opacity = 1; const w = tip.offsetWidth, h = tip.offsetHeight; let x = ev.clientX + 14, y = ev.clientY + 14; if (x + w > innerWidth - 8) x = ev.clientX - w - 14; if (y + h > innerHeight - 8) y = ev.clientY - h - 14; tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+const hideTip = () => tip.style.opacity = 0;
+function table(id, head, rows) { $(id).innerHTML = '<table><thead><tr>' + head.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table>'; }
+function scale(d0, d1, r0, r1) { const f = v => r0 + (v - d0) / (d1 - d0) * (r1 - r0); f.inv = p => d0 + (p - r0) / (r1 - r0) * (d1 - d0); return f; }
+function niceTicks(lo, hi, n = 5) { const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0); const t = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) t.push(+v.toFixed(10)); return t; }
+function frame(host, W, H, m, xd, yd, opts = {}) {
+  host.innerHTML = ''; const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opts.label || '' }, host);
+  const x = scale(xd[0], xd[1], m.l, W - m.r), y = scale(yd[0], yd[1], H - m.b, m.t);
+  for (const t of (opts.yt || niceTicks(yd[0], yd[1]))) { el('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'gridline' }, svg); el('text', { x: m.l - 8, y: y(t) + 4, 'text-anchor': 'end' }, svg).textContent = opts.yf ? opts.yf(t) : t; }
+  for (const t of (opts.xt || niceTicks(xd[0], xd[1]))) { el('text', { x: x(t), y: H - m.b + 18, 'text-anchor': 'middle' }, svg).textContent = opts.xf ? opts.xf(t) : t; }
+  el('line', { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: 'axis' }, svg);
+  if (opts.yl) el('text', { x: 12, y: m.t + (H - m.t - m.b) / 2, transform: `rotate(-90 12 ${m.t + (H - m.t - m.b) / 2})`, 'text-anchor': 'middle' }, svg).textContent = opts.yl;
+  if (opts.xl) el('text', { x: m.l + (W - m.l - m.r) / 2, y: H - 4, 'text-anchor': 'middle' }, svg).textContent = opts.xl;
+  return { svg, x, y };
+}
+const path = (pts) => pts.filter(p => p[1] != null).map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
+function crosshair(svg, x, y, m, W, H, years, render) {
+  const g = el('g', {}, svg), v = el('line', { y1: m.t, y2: H - m.b, stroke: css('--axis'), 'stroke-width': 1, opacity: 0 }, g);
+  const dots = el('g', {}, g);
+  const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }, svg);
+  hit.addEventListener('mousemove', ev => {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const yr = years.reduce((a, b) => Math.abs(b - x.inv(p.x)) < Math.abs(a - x.inv(p.x)) ? b : a);
+    v.setAttribute('x1', x(yr)); v.setAttribute('x2', x(yr)); v.setAttribute('opacity', 1);
+    const r = render(yr); dots.innerHTML = ''; for (const [val, col] of r.pts) if (val != null) el('circle', { cx: x(yr), cy: y(val), r: 4.5, fill: col, stroke: css('--surface-1'), 'stroke-width': 2 }, dots);
+    showTip(r.html, ev);
+  });
+  hit.addEventListener('mouseleave', () => { v.setAttribute('opacity', 0); dots.innerHTML = ''; hideTip(); });
+}
+
+// ---------- Overview ----------
+const K = D.K, N = D.national;
+function kpis() {
+  const items = [
+    [fmt(K.yield_2022_24) + ' t/ha', 'Average maize yield, 2022–24', 'FAOSTAT · provisional'],
+    [(K.yield_2022_24 / K.yield_1961_63).toFixed(1) + '×', 'Yield since 1961–63', `${fmt(K.yield_1961_63)} → ${fmt(K.yield_2022_24)} t/ha`],
+    [K.production_multiple_1981_83_to_2022_24 + '×', 'Production since 1981–83', `half from more land, half from better yields`],
+    ['+' + K.gap_vs_africa_pct + '%', 'Ghana vs African average yield', `was ${K.ghana_vs_africa_2000_02_pct}% in 2000–02`],
+  ];
+  $('#kpis').innerHTML = items.map(i => `<div class="card kpi"><div class="v">${i[0]}</div><div class="l">${i[1]}</div><div class="n">${i[2]}</div></div>`).join('');
+}
+function trendChart() {
+  const W = 700, H = 330, m = { l: 46, r: 16, t: 14, b: 34 };
+  const { svg, x, y } = frame($('#c-trend'), W, H, m, [1961, 2024], [0, 3], { yl: 't/ha', xt: [1961, 1970, 1980, 1990, 2000, 2010, 2024], yt: [0, 0.5, 1, 1.5, 2, 2.5, 3], label: 'Line chart of Ghana maize yield 1961 to 2024' });
+  el('path', { d: path(N.map(d => [x(d.y), d.trend == null ? null : y(d.trend)])), fill: 'none', stroke: css('--trend'), 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+  el('path', { d: path(N.map(d => [x(d.y), y(d.yld)])), fill: 'none', stroke: css('--s1'), 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+  const d83 = N.find(d => d.y === 1983); el('text', { x: x(1983) + 8, y: y(d83.yld) + 4, class: 'lab' }, svg).textContent = '1983 drought';
+  const dl = N[N.length - 1]; el('text', { x: x(2024) - 6, y: y(dl.yld) - 10, class: 'lab', 'text-anchor': 'end' }, svg).textContent = fmt(dl.yld) + ' t/ha (2024)';
+  crosshair(svg, x, y, m, W, H, N.map(d => d.y), yr => { const d = N.find(e => e.y === yr); return { pts: [[d.yld, css('--s1')]], html: `<b>${yr}</b>${d.prov ? ' <span class="m">(provisional)</span>' : ''}<br>Yield <b>${fmt(d.yld)}</b> t/ha<br><span class="m">Trend ${fmt(d.trend)} · ${d.vt == null ? '' : pct(d.vt) + ' vs trend'}</span><br><span class="m">Production ${fmt(d.prod / 1e6, 2)} M t · area ${fmt(d.area / 1e6, 2)} M ha</span>` }; });
+  table('#t-trend', ['Year', 'Yield t/ha', 'Trend', 'Area ha', 'Production t'], N.map(d => [d.y + (d.prov ? '*' : ''), fmt(d.yld), fmt(d.trend), fmt(d.area, 0), fmt(d.prod, 0)]));
+}
+function indexChart() {
+  const S = N.filter(d => d.y >= 1981), base = k => S.slice(0, 3).reduce((a, d) => a + d[k], 0) / 3;
+  const b = { prod: base('prod'), area: base('area'), yld: base('yld') };
+  const W = 460, H = 330, m = { l: 46, r: 16, t: 14, b: 34 };
+  const { svg, x, y } = frame($('#c-index'), W, H, m, [1981, 2024], [0, 1300], { yt: [0, 200, 400, 600, 800, 1000, 1200], xt: [1981, 1990, 2000, 2010, 2024], label: 'Indexed production, area and yield' });
+  el('line', { x1: m.l, x2: W - m.r, y1: y(100), y2: y(100), stroke: css('--axis') }, svg);
+  const ser = [['prod', '--s1', 'Production'], ['area', '--s2', 'Area'], ['yld', '--s3', 'Yield']];
+  for (const [k, c] of ser) el('path', { d: path(S.map(d => [x(d.y), y(d[k] / b[k] * 100)])), fill: 'none', stroke: css(c), 'stroke-width': 2 }, svg);
+  crosshair(svg, x, y, m, W, H, S.map(d => d.y), yr => { const d = S.find(e => e.y === yr); return { pts: ser.map(([k, c]) => [d[k] / b[k] * 100, css(c)]), html: `<b>${yr}</b><br>` + ser.map(([k, c, l]) => `<span style="color:${css(c)}">■</span> ${l} <b>${(d[k] / b[k]).toFixed(1)}×</b>`).join('<br>') }; });
+  $('#n-index').textContent = `From 1981–83 to 2022–24, area harvested grew ${K.area_multiple}× and yield ${K.yield_multiple}×, so production grew ${K.production_multiple_1981_83_to_2022_24}× – about ${K.share_of_growth_from_area_pct}% of the growth from more land and ${K.share_of_growth_from_yield_pct}% from better yields.`;
+}
+
+// ---------- Regions ----------
+const SEQ = ['--seq1', '--seq2', '--seq3', '--seq4', '--seq5', '--seq6', '--seq7'];
+function regionValues() {
+  const yr = $('#yr').value, mt = $('#metric').value, out = {};
+  const rows = yr === 'all' ? D.region_year : D.region_year.filter(d => d.y === +yr);
+  for (const d of rows) { const o = out[d.r] = out[d.r] || { area: 0, prod: 0 }; o.area += d.area; o.prod += d.prod; }
+  const years = yr === 'all' ? 5 : 1, totP = Object.values(out).reduce((a, o) => a + o.prod, 0);
+  for (const r in out) { const o = out[r]; o.yld = o.prod / o.area; o.share = o.prod / totP * 100; o.areaY = o.area / years; o.prodY = o.prod / years; }
+  const val = r => mt === 'yld' ? out[r].yld : mt === 'prod' ? out[r].prodY : out[r].areaY;
+  return { out, val, mt, yr };
+}
+const metricLabel = { yld: 'Yield (t/ha)', prod: 'Production (tonnes per year)', area: 'Area harvested (ha per year)' };
+const metricFmt = { yld: v => fmt(v), prod: v => fmt(v, 0), area: v => fmt(v, 0) };
+function regionTip(r, o, yr) { return `<b>${title(r)}</b> <span class="m">${yr === 'all' ? '2013–17' : yr}</span><br>Yield <b>${fmt(o.yld)}</b> t/ha<br>Production ${fmt(o.prodY, 0)} t/yr<br>Area ${fmt(o.areaY, 0)} ha/yr<br><span class="m">${fmt(o.share, 1)}% of national maize · ${D.zone[r].split(' ')[0]}</span>`; }
+function mapChart() {
+  const { out, val, mt, yr } = regionValues();
+  const vals = Object.keys(out).map(val), lo = Math.min(...vals), hi = Math.max(...vals);
+  const bin = v => Math.min(6, Math.floor((v - lo) / (hi - lo + 1e-9) * 7));
+  const W = 440, H = 540, lon = scale(-3.35, 1.3, 10, W - 10), lat = scale(4.7, 11.2, H - 10, 10);
+  const host = $('#c-map'); host.innerHTML = ''; const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Map of Ghana regions coloured by ' + metricLabel[mt] }, host);
+  const LP = { 'UPPER WEST': [-2.2, 10.4], 'UPPER EAST': [-0.8, 10.8], 'NORTHERN': [-1.0, 9.3], 'BRONG AHAFO': [-1.75, 7.75], 'VOLTA': [0.4, 7.2], 'ASHANTI': [-1.6, 6.75], 'EASTERN': [-0.55, 6.3], 'WESTERN': [-2.65, 5.75], 'CENTRAL': [-1.3, 5.55], 'GREATER ACCRA': [0.3, 5.62] };
+  for (const r in D.polys) {
+    const b = bin(val(r)); const p = el('path', { d: 'M' + D.polys[r].map(c => lon(c[0]).toFixed(1) + ',' + lat(c[1]).toFixed(1)).join('L') + 'Z', fill: css(SEQ[b]), stroke: css('--surface-1'), 'stroke-width': 2, style: 'cursor:pointer' }, svg);
+    p.addEventListener('mousemove', ev => { p.setAttribute('stroke', css('--text-primary')); showTip(regionTip(r, out[r], yr), ev); });
+    p.addEventListener('mouseleave', () => { p.setAttribute('stroke', css('--surface-1')); hideTip(); });
+  }
+  for (const r in LP) { const isDark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; const dark = isDark ? bin(val(r)) < 4 : bin(val(r)) >= 4; const t = el('text', { x: lon(LP[r][0]), y: lat(LP[r][1]), 'text-anchor': 'middle', style: `fill:${dark ? '#fff' : '#191919'};font-size:10.5px;font-weight:600;pointer-events:none` }, svg); t.textContent = title(r); const t2 = el('text', { x: lon(LP[r][0]), y: lat(LP[r][1]) + 13, 'text-anchor': 'middle', style: `fill:${dark ? '#fff' : '#191919'};font-size:10.5px;pointer-events:none` }, svg); t2.textContent = mt === 'yld' ? fmt(val(r)) : fmt(val(r) / 1000, 0) + 'k'; }
+  const step = (hi - lo) / 7; $('#map-key').innerHTML = '<div class="legend">' + SEQ.map((s, i) => `<span><i style="background:var(${s})"></i>${mt === 'yld' ? fmt(lo + i * step) : fmt((lo + i * step) / 1000, 0) + 'k'}</span>`).join('') + '</div>';
+  $('#map-title').textContent = metricLabel[mt] + ' by region, ' + (yr === 'all' ? '2013–2017' : yr);
+}
+function rankChart() {
+  const { out, val, mt, yr } = regionValues();
+  const regs = Object.keys(out).sort((a, b) => val(b) - val(a)), hi = Math.max(...regs.map(val));
+  const W = 460, rowH = 34, m = { l: 108, r: 56, t: 6, b: 26 }, H = m.t + m.b + rowH * regs.length;
+  const host = $('#c-rank'); host.innerHTML = ''; const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Bar chart ranking regions' }, host);
+  const x = scale(0, hi * 1.05, m.l, W - m.r);
+  for (const t of niceTicks(0, hi * 1.05, 4)) { el('line', { x1: x(t), x2: x(t), y1: m.t, y2: H - m.b, class: 'gridline' }, svg); el('text', { x: x(t), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = mt === 'yld' ? t : fmt(t / 1000, 0) + 'k'; }
+  let natY = null; if (mt === 'yld') { const tp = Object.values(out).reduce((a, o) => a + o.prod, 0), ta = Object.values(out).reduce((a, o) => a + o.area, 0); natY = tp / ta; }
+  regs.forEach((r, i) => {
+    const yy = m.t + i * rowH + 7, v = val(r), col = D.zone[r].startsWith('South') ? css('--s1') : css('--s2'), w = Math.max(2, x(v) - m.l);
+    el('text', { x: m.l - 8, y: yy + 14, 'text-anchor': 'end', class: 'lab' }, svg).textContent = title(r);
+    const bar = el('path', { d: `M${m.l},${yy}h${w - 4}a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h${-(w - 4)}z`, fill: col }, svg);
+    el('text', { x: m.l + w + 6, y: yy + 14, class: 'lab' }, svg).textContent = metricFmt[mt](v);
+    const hit = el('rect', { x: 0, y: yy - 6, width: W, height: rowH, fill: 'transparent' }, svg);
+    hit.addEventListener('mousemove', ev => { bar.setAttribute('opacity', .8); showTip(regionTip(r, out[r], yr), ev); }); hit.addEventListener('mouseleave', () => { bar.setAttribute('opacity', 1); hideTip(); });
+  });
+  if (natY) { el('line', { x1: x(natY), x2: x(natY), y1: m.t, y2: H - m.b, stroke: css('--text-secondary'), 'stroke-dasharray': '4 3' }, svg); el('text', { x: x(natY) + 4, y: H - m.b - 4 }, svg).textContent = 'Ghana ' + fmt(natY); }
+  $('#rank-title').textContent = 'Ranking – ' + metricLabel[mt].toLowerCase();
+  table('#t-rank', ['Region', 'Yield t/ha', 'Production t/yr', 'Area ha/yr', 'Share %'], regs.map(r => [title(r), fmt(out[r].yld), fmt(out[r].prodY, 0), fmt(out[r].areaY, 0), fmt(out[r].share, 1)]));
+}
+
+// ---------- Rainfall ----------
+function scatterChart() {
+  const S = N.filter(d => d.ra != null && d.vt != null);
+  const W = 520, H = 380, m = { l: 50, r: 16, t: 14, b: 44 };
+  const { svg, x, y } = frame($('#c-scatter'), W, H, m, [-45, 30], [-65, 35], { xt: [-40, -30, -20, -10, 0, 10, 20, 30], yt: [-60, -40, -20, 0, 20], xf: t => (t > 0 ? '+' : '') + t + '%', yf: t => (t > 0 ? '+' : '') + t + '%', xl: 'Main-season rainfall vs normal', yl: 'Yield vs trend', label: 'Scatter of rainfall anomaly against yield anomaly' });
+  el('line', { x1: x(0), x2: x(0), y1: m.t, y2: H - m.b, stroke: css('--axis') }, svg); el('line', { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: css('--axis') }, svg);
+  const n = S.length, mx = S.reduce((a, d) => a + d.ra, 0) / n, my = S.reduce((a, d) => a + d.vt, 0) / n;
+  const sl = S.reduce((a, d) => a + (d.ra - mx) * (d.vt - my), 0) / S.reduce((a, d) => a + (d.ra - mx) ** 2, 0), ic = my - sl * mx;
+  el('line', { x1: x(-40), x2: x(28), y1: y(ic + sl * -40), y2: y(ic + sl * 28), stroke: css('--s2'), 'stroke-width': 2 }, svg);
+  for (const d of S) {
+    const c = el('circle', { cx: x(d.ra), cy: y(d.vt), r: 5, fill: css('--s1'), stroke: css('--surface-1'), 'stroke-width': 2, style: 'cursor:pointer' }, svg);
+    const big = el('circle', { cx: x(d.ra), cy: y(d.vt), r: 12, fill: 'transparent' }, svg);
+    big.addEventListener('mousemove', ev => { c.setAttribute('r', 7); showTip(`<b>${d.y}</b><br>Rainfall ${pct(d.ra)} vs normal <span class="m">(${fmt(d.rm, 0)} mm)</span><br>Yield ${pct(d.vt)} vs trend <span class="m">(${fmt(d.yld)} t/ha)</span>`, ev); });
+    big.addEventListener('mouseleave', () => { c.setAttribute('r', 5); hideTip(); });
+    if ([1983, 1991, 2013, 2023].includes(d.y)) el('text', { x: x(d.ra) + 8, y: y(d.vt) - 6, class: 'lab' }, svg).textContent = d.y;
+  }
+  $('#rain-stat').textContent = `r = ${K.national_rain_yield_r} (p = ${K.national_rain_yield_p.toFixed(3)}, ${K.n_years} years): rainfall explains about ${K.national_r2_pct}% of good and bad years. Each 10% more rain than normal goes with about ${K.national_slope_yield_pct_per_10pct_rain}% more yield.`;
+}
+function rainBars() {
+  const r = $('#rreg').value, S = D.rain[r];
+  const W = 520, H = 330, m = { l: 46, r: 12, t: 14, b: 34 };
+  const lim = Math.max(50, Math.ceil(Math.max(...S.map(d => Math.abs(d[2]))) / 10) * 10);
+  const { svg, x, y } = frame($('#c-rainbars'), W, H, m, [1980.5, 2024.5], [-lim, lim], { xt: [1981, 1990, 2000, 2010, 2024], yf: t => (t > 0 ? '+' : '') + t + '%', yl: '% vs normal', label: 'Bar chart of seasonal rainfall anomaly' });
+  el('line', { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: css('--axis') }, svg);
+  const bw = (x(2) - x(1)) - 2;
+  for (const [yr, mm, a] of S) {
+    const c = a >= 10 ? '--div-pos' : a > 0 ? '--div-pos2' : a > -10 ? '--div-neg2' : '--div-neg';
+    const y0 = y(Math.max(0, a)), h = Math.abs(y(a) - y(0));
+    const b = el('rect', { x: x(yr) - bw / 2, y: y0, width: bw, height: Math.max(1, h), rx: 2, fill: css(c) }, svg);
+    const hit = el('rect', { x: x(yr) - bw / 2 - 1, y: m.t, width: bw + 2, height: H - m.t - m.b, fill: 'transparent' }, svg);
+    hit.addEventListener('mousemove', ev => { b.setAttribute('opacity', .75); showTip(`<b>${title(r)} ${yr}</b><br>Main season ${fmt(mm, 0)} mm<br>${pct(a)} vs 1991–2020 normal`, ev); }); hit.addEventListener('mouseleave', () => { b.setAttribute('opacity', 1); hideTip(); });
+  }
+  table('#t-rain', ['Year', 'Main season mm', '% vs normal'], S.map(d => [d[0], fmt(d[1], 0), pct(d[2])]));
+}
+
+// ---------- Yield gap ----------
+const ENT = [['Ghana', '--s1'], ["Côte d'Ivoire", '--s2'], ['Nigeria', '--s3'], ['Burkina Faso', '--s4'], ['Togo', '--s5'], ['Africa', '--s6'], ['Western Africa', '--s7']];
+const entName = e => ({ Africa: 'Africa (average)', 'Western Africa': 'West Africa (average)' })[e] || e;
+const sel = new Set(['Ghana', 'Africa', "Côte d'Ivoire", 'Nigeria']);
+function chips() {
+  $('#chips').innerHTML = ENT.filter(e => e[0] !== 'Ghana').map(([e, c]) => `<span class="chip" role="button" tabindex="0" aria-pressed="${sel.has(e)}" data-e="${e}"><i style="background:var(${c})"></i>${entName(e)}</span>`).join('');
+  document.querySelectorAll('.chip').forEach(ch => { const go = () => { const e = ch.dataset.e; sel.has(e) ? sel.delete(e) : sel.add(e); chips(); gapLine(); }; ch.onclick = go; ch.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } }; });
+}
+function gapLine() {
+  const W = 700, H = 360, m = { l: 46, r: 130, t: 14, b: 34 };
+  const { svg, x, y } = frame($('#c-gapline'), W, H, m, [1961, 2024], [0, 3], { yt: [0, 0.5, 1, 1.5, 2, 2.5, 3], xt: [1961, 1970, 1980, 1990, 2000, 2010, 2024], yl: 't/ha', label: 'Lines of maize yield for Ghana and comparators' });
+  const on = ENT.filter(e => sel.has(e[0])); const ends = [];
+  for (const [e, c] of on.slice().reverse()) {
+    const s = D.fao[e]; el('path', { d: path(s.map(d => [x(d[0]), y(d[1])])), fill: 'none', stroke: css(c), 'stroke-width': e === 'Ghana' ? 2.5 : 2, 'stroke-linejoin': 'round' }, svg);
+    ends.push([e, y(s[s.length - 1][1])]);
+  }
+  ends.sort((a, b) => a[1] - b[1]); for (let i = 1; i < ends.length; i++) if (ends[i][1] - ends[i - 1][1] < 13) ends[i][1] = ends[i - 1][1] + 13;
+  for (const [e, yy] of ends) el('text', { x: W - m.r + 6, y: yy + 4, class: 'lab', style: e === 'Ghana' ? 'font-weight:700' : '' }, svg).textContent = entName(e);
+  crosshair(svg, x, y, m, W, H, D.fao.Ghana.map(d => d[0]), yr => { const rows = on.map(([e, c]) => [e, c, (D.fao[e].find(d => d[0] === yr) || [])[1]]).sort((a, b) => b[2] - a[2]); return { pts: rows.map(r => [r[2], css(r[1])]), html: `<b>${yr}</b><br>` + rows.map(r => `<span style="color:${css(r[1])}">■</span> ${entName(r[0])} <b>${fmt(r[2])}</b>`).join('<br>') }; });
+}
+function gapBar() {
+  const G = D.gap.slice().sort((a, b) => b[1] - a[1]);
+  const W = 440, rowH = 36, m = { l: 140, r: 46, t: 6, b: 26 }, H = m.t + m.b + rowH * G.length;
+  const host = $('#c-gapbar'); host.innerHTML = ''; const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Bar chart of 2022 to 2024 average yields' }, host);
+  const x = scale(0, 3, m.l, W - m.r);
+  for (const t of [0, 1, 2, 3]) { el('line', { x1: x(t), x2: x(t), y1: m.t, y2: H - m.b, class: 'gridline' }, svg); el('text', { x: x(t), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = t; }
+  G.forEach(([e, v], i) => {
+    const yy = m.t + i * rowH + 8, w = x(v) - m.l, c = ENT.find(z => z[0] === e)[1];
+    el('text', { x: m.l - 8, y: yy + 14, 'text-anchor': 'end', class: 'lab', style: e === 'Ghana' ? 'font-weight:700' : '' }, svg).textContent = entName(e);
+    el('path', { d: `M${m.l},${yy}h${w - 4}a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h${-(w - 4)}z`, fill: css(c), opacity: e === 'Ghana' ? 1 : .55 }, svg);
+    el('text', { x: m.l + w + 6, y: yy + 14, class: 'lab' }, svg).textContent = fmt(v);
+  });
+  const gh = D.gap.find(g => g[0] === 'Ghana')[1];
+  table('#t-gap', ['Country / region', 'Yield t/ha', 'Ghana vs it'], G.map(([e, v]) => [entName(e), fmt(v), e === 'Ghana' ? '–' : pct((gh / v - 1) * 100)]));
+}
+
+// ---------- Findings ----------
+function findings() {
+  const z = K.regional_zone_stats;
+  const f = [
+    `Maize yield nearly tripled, from ${fmt(K.yield_1961_63)} t/ha (1961–63) to ${fmt(K.yield_2022_24)} t/ha (2022–24), growing about ${K.yield_growth_pct_per_year_2000_2024}% a year since 2000.`,
+    `Production grew ${K.production_multiple_1981_83_to_2022_24}× since 1981–83: area ${K.area_multiple}× and yield ${K.yield_multiple}× – roughly half from more land, half from better yields.`,
+    `In 2013–17 ${K.top_region} Region averaged ${fmt(K.top_region_yield)} t/ha, ${K.top_vs_bottom_multiple}× ${K.bottom_region} (${fmt(K.bottom_region_yield)}). Brong Ahafo and Eastern grew almost half of Ghana's maize.`,
+    `Main-season rainfall explains about ${K.national_r2_pct}% of good and bad years nationally (r = ${K.national_rain_yield_r}, p = ${K.national_rain_yield_p.toFixed(3)}, ${K.n_years} years). The 1983 drought was the worst year on record; the link holds without it (r = ${K.national_r_without_1983}).`,
+    `Over 80% of the year-to-year variation comes from other drivers – prices, inputs, pests, policy and data revisions.`,
+    `Within regions, 2013–17 shows no clear rainfall signal (south r = ${z['South (bimodal)'].r}, north r = ${z['North (unimodal)'].r}); five years is too short to separate weather from the steady rise in yields.`,
+    `Ghana moved from ${Math.abs(K.ghana_vs_africa_2000_02_pct)}% below the African average yield (2000–02) to ${K.gap_vs_africa_pct}% above (2022–24, provisional), ahead of Nigeria, Burkina Faso and Togo and just ahead of Côte d'Ivoire.`,
+  ];
+  $('#findings').innerHTML = f.map(s => `<li>${s}</li>`).join('');
+}
+
+// ---------- Answers to the four questions ----------
+function answers() {
+  const z = K.regional_zone_stats;
+  const A = [
+    { p: 'overview', q: 'How has yield changed – more land or better yields?',
+      a: `Yield nearly tripled; growth came half from land, half from yields.`,
+      ev: `${fmt(K.yield_1961_63)} → ${fmt(K.yield_2022_24)} t/ha (1961–63 to 2022–24). Since 1981–83 production rose ${K.production_multiple_1981_83_to_2022_24}×: area ${K.area_multiple}×, yield ${K.yield_multiple}×.`,
+      long: `<b>Yield nearly tripled</b>, from ${fmt(K.yield_1961_63)} t/ha in 1961–63 to ${fmt(K.yield_2022_24)} t/ha in 2022–24, growing about ${K.yield_growth_pct_per_year_2000_2024}% a year since 2000. Production rose ${K.production_multiple_1981_83_to_2022_24}× since 1981–83, and the growth came <b>about half from more land (area ${K.area_multiple}×) and half from better yields (${K.yield_multiple}×)</b>.` },
+    { p: 'regions', q: 'Which regions yield most and least?',
+      a: `${K.top_region} is highest, ${K.bottom_region} lowest – a ${K.top_vs_bottom_multiple}× gap.`,
+      ev: `2013–17: ${K.top_region} ${fmt(K.top_region_yield)} t/ha vs ${K.bottom_region} ${fmt(K.bottom_region_yield)}; Ghana ${fmt(K.national_yield_2013_2017_srid)}.`,
+      long: `<b>${K.top_region} Region is highest at ${fmt(K.top_region_yield)} t/ha; ${K.bottom_region} is lowest at ${fmt(K.bottom_region_yield)}</b> (2013–17 average) – a ${K.top_vs_bottom_multiple}× gap. Western, Upper East and Ashanti (1.4–1.5) are also below the national ${fmt(K.national_yield_2013_2017_srid)}. Brong Ahafo and Eastern together grow almost half of Ghana's maize.` },
+    { p: 'rain', q: 'How much does rainfall explain good and bad years?',
+      a: `About ${K.national_r2_pct}% – real, but most variation comes from other drivers.`,
+      ev: `r = ${K.national_rain_yield_r} over ${K.n_years} seasons; +10% rain ≈ +${K.national_slope_yield_pct_per_10pct_rain}% yield vs trend.`,
+      long: `<b>About ${K.national_r2_pct}% of good and bad years</b> nationally (r = ${K.national_rain_yield_r}, p = ${K.national_rain_yield_p.toFixed(3)}, ${K.n_years} seasons). Each 10% more main-season rain than normal goes with about ${K.national_slope_yield_pct_per_10pct_rain}% more yield than trend; the 1983 drought was the worst year. The other 80%+ comes from prices, inputs, pests and policy. Within regions, 2013–17 is too short to show a clear signal (south r = ${z['South (bimodal)'].r}, north r = ${z['North (unimodal)'].r}).` },
+    { p: 'gap', q: 'How big is the yield gap with neighbours?',
+      a: `Ghana is now ahead: +${K.gap_vs_africa_pct}% vs the African average.`,
+      ev: `2022–24: ${fmt(K.ghana_yield_2022_24_fao)} t/ha; was ${K.ghana_vs_africa_2000_02_pct}% vs Africa in 2000–02. Provisional figures.`,
+      long: `<b>Ghana has closed the gap and moved ahead.</b> In 2022–24 it averaged ${fmt(K.ghana_yield_2022_24_fao)} t/ha – ${K.gap_vs_africa_pct}% above the African average, ${K.gap_vs_nigeria_pct}% above Nigeria, ${K.gap_vs_burkina_faso_pct}% above Burkina Faso, ${K.gap_vs_togo_pct}% above Togo and ${K['gap_vs_côte_divoire_pct']}% above Côte d'Ivoire. In 2000–02 it was ${Math.abs(K.ghana_vs_africa_2000_02_pct)}% <i>below</i> the African average. Ghana's recent FAO figures are provisional.` },
+  ];
+  $('#qa').innerHTML = A.map((x, i) => `<div class="card"><p class="q">Question ${i + 1}</p><div style="font-size:13px;color:var(--text-secondary)">${x.q}</div><div class="a">${x.a}</div><p class="ev">${x.ev}</p>${x.p === 'overview' ? '<button data-go="overview" disabled style="opacity:.5;cursor:default">Shown below</button>' : `<button data-go="${x.p}">See the evidence →</button>`}</div>`).join('');
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => document.querySelector(`nav button[data-p="${b.dataset.go}"]`).click());
+  A.forEach((x, i) => $('#a' + (i + 1)).innerHTML = '<span class="q" style="margin-right:6px">Answer</span>' + x.long);
+}
+
+// ---------- Wiring ----------
+function renderAll() { answers(); const dk = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; $('#theme').textContent = dk ? 'Light mode' : 'Dark mode'; kpis(); trendChart(); indexChart(); mapChart(); rankChart(); scatterChart(); rainBars(); chips(); gapLine(); gapBar(); findings(); }
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b)); document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== b.dataset.p); history.replaceState(null, '', '#' + b.dataset.p); window.scrollTo(0, 0); });
+$('#rreg').innerHTML = Object.keys(D.rain).sort().map(r => `<option value="${r}" ${r === 'BRONG AHAFO' ? 'selected' : ''}>${title(r)}</option>`).join('');
+$('#yr').onchange = $('#metric').onchange = () => { mapChart(); rankChart(); };
+$('#rreg').onchange = rainBars;
+$('#theme').onclick = () => { const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; renderAll(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
+renderAll();
+const h = location.hash.slice(1); if (h) { const b = document.querySelector(`nav button[data-p="${h}"]`); if (b) b.click(); }
+</script>
+</body>
+</html>
