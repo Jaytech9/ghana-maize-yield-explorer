@@ -1,0 +1,48 @@
+{
+  "production_multiple_1981_83_to_2022_24": 11.9,
+  "area_multiple": 3.5,
+  "yield_multiple": 3.4,
+  "share_of_growth_from_area_pct": 50,
+  "share_of_growth_from_yield_pct": 50,
+  "yield_2022_24": 2.68,
+  "yield_1981_83": 0.79,
+  "yield_1961_63": 0.93,
+  "yield_growth_pct_per_year_2000_2024": 2.9,
+  "national_yield_2013_2017_srid": 1.88,
+  "top_region": "Eastern",
+  "top_region_yield": 2.54,
+  "bottom_region": "Greater Accra",
+  "bottom_region_yield": 1.19,
+  "top_vs_bottom_multiple": 2.1,
+  "national_rain_yield_r": 0.41,
+  "national_rain_yield_p": 0.0057,
+  "national_r2_pct": 17,
+  "national_slope_yield_pct_per_10pct_rain": 4.2,
+  "national_r_without_1983": 0.36,
+  "national_p_without_1983": 0.017,
+  "national_spearman": 0.37,
+  "n_years": 44,
+  "regional_zone_stats": {
+    "North (unimodal)": {
+      "r": 0.03,
+      "p": 0.912,
+      "n": 15,
+      "slope_per_10pct": 0.24
+    },
+    "South (bimodal)": {
+      "r": -0.09,
+      "p": 0.59,
+      "n": 35,
+      "slope_per_10pct": -0.34
+    }
+  },
+  "regional_common_drift_pct_per_year": 4.6,
+  "gap_vs_togo_pct": 113,
+  "gap_vs_burkina_faso_pct": 61,
+  "gap_vs_western_africa_pct": 36,
+  "gap_vs_nigeria_pct": 29,
+  "gap_vs_africa_pct": 26,
+  "gap_vs_c\u00f4te_divoire_pct": 8,
+  "ghana_yield_2022_24_fao": 2.68,
+  "ghana_vs_africa_2000_02_pct": -19
+}
