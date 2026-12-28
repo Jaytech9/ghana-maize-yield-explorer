@@ -1,0 +1,51 @@
+{
+  "name": "Ghana Maize - JayTech9",
+  "dataColors": ["#1E7B4F", "#E09B12", "#2F6FB5", "#C8414B", "#7A5AA6", "#12A4B0"],
+  "foreground": "#1F2A24",
+  "foregroundNeutralSecondary": "#5B6660",
+  "foregroundNeutralTertiary": "#8A948E",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F6F3",
+  "backgroundNeutral": "#E3E8E2",
+  "tableAccent": "#1E7B4F",
+  "good": "#1E7B4F",
+  "neutral": "#E09B12",
+  "bad": "#C8414B",
+  "maximum": "#14573A",
+  "center": "#E09B12",
+  "minimum": "#F6E7C1",
+  "textClasses": {
+    "callout": {"fontSize": 28, "fontFace": "Segoe UI Semibold", "color": "#1F2A24"},
+    "title": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#1F2A24"},
+    "header": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#1F2A24"},
+    "label": {"fontSize": 10, "fontFace": "Segoe UI", "color": "#5B6660"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+        "border": [{"show": true, "color": {"solid": {"color": "#E3E8E2"}}, "radius": 8}],
+        "dropShadow": [{"show": false}],
+        "visualHeader": [{"show": true}],
+        "title": [{"show": true, "fontColor": {"solid": {"color": "#1F2A24"}}, "fontSize": 12}],
+        "padding": [{"top": 10, "bottom": 10, "left": 12, "right": 12}]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{"color": {"solid": {"color": "#F4F6F3"}}, "transparency": 0}],
+        "outspace": [{"color": {"solid": {"color": "#F4F6F3"}}}]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{"color": {"solid": {"color": "#1E7B4F"}}, "fontSize": 26}],
+        "categoryLabels": [{"color": {"solid": {"color": "#5B6660"}}, "fontSize": 10}]
+      }
+    },
+    "lineChart": {"*": {"lineStyles": [{"strokeWidth": 2}], "valueAxis": [{"gridlineColor": {"solid": {"color": "#E3E8E2"}}}]}},
+    "clusteredBarChart": {"*": {"labels": [{"show": true}], "valueAxis": [{"gridlineColor": {"solid": {"color": "#E3E8E2"}}}]}},
+    "clusteredColumnChart": {"*": {"labels": [{"show": true}], "valueAxis": [{"gridlineColor": {"solid": {"color": "#E3E8E2"}}}]}},
+    "textbox": {"*": {"background": [{"show": false}], "border": [{"show": false}]}}
+  }
+}
