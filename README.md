@@ -4,7 +4,7 @@ How has maize yield in Ghana changed, where is it highest and lowest, and how mu
 
 A data portfolio project by **Jones Yaw Kwamehene**, Agri-Climate Data Analyst.
 
-> **[▶ Open the live dashboard](https://jaytech9.github.io/ghana-maize-yield-explorer/dashboard/)** · [Findings](reports/findings.md) · [Data sources](docs/data_sources.md)
+> **[▶ Open the live dashboard](https://jaytech9.github.io/ghana-maize-yield-explorer/dashboard/)** · [Power BI report](powerbi/README.md) · [Findings](reports/findings.md) · [Data sources](docs/data_sources.md)
 
 ## Key findings
 
@@ -21,6 +21,12 @@ A data portfolio project by **Jones Yaw Kwamehene**, Agri-Climate Data Analyst.
 **Live:** https://jaytech9.github.io/ghana-maize-yield-explorer/dashboard/ – or open `dashboard/index.html` in any browser: five pages (Overview, Regions, Rainfall, Yield gap, Findings) with hover tooltips, year and region filters, data tables and dark mode. It is one self-contained file with no internet needed, so it can be hosted free on GitHub Pages.
 
 ![Dashboard – regions page](reports/figures/dashboard_preview.png)
+
+## Power BI report
+
+The same data as a three-page Power BI report (Overview, Regions, Rainfall) with a custom theme, 14 DAX measures and a rainfall-zone filter. Details, data model and rebuild steps: [`powerbi/`](powerbi/README.md).
+
+![Power BI report – overview](powerbi/screenshots/01_overview.png)
 
 ## Questions
 
@@ -48,7 +54,8 @@ Ghana-Maize-Yield-Explorer/
 │   ├── raw/          original downloads – never edited
 │   └── processed/    cleaned, merged tables used by the dashboard
 ├── notebooks/        Python (Pandas) cleaning and analysis, numbered in order
-├── dashboard/        Power BI file and web version
+├── dashboard/        web dashboard and Power BI build guide
+├── powerbi/          Power BI report: data model, DAX measures, theme, screenshots
 ├── reports/figures/  charts used in the write-up
 └── docs/             data sources, method, data audit
 ```
@@ -58,7 +65,7 @@ Ghana-Maize-Yield-Explorer/
 1. **Collect data** – FAOSTAT, SRID, CHIRPS, boundaries ✅ done
 2. **Clean and merge** – remove duplicates, season rainfall, region–year and national–year tables ✅ done ([notebook](notebooks/01_clean_and_merge.ipynb), [data dictionary](docs/data_dictionary.md))
 3. **Analyse** – long-term trend, regional ranking, rainfall vs yield, yield gap ✅ done ([notebook](notebooks/02_analysis.ipynb), [findings](reports/findings.md))
-4. **Dashboard** – interactive web dashboard ([`dashboard/index.html`](dashboard/index.html)) plus a [Power BI build guide](dashboard/POWER_BI_GUIDE.md) ✅ done
+4. **Dashboard** – interactive web dashboard ([`dashboard/index.html`](dashboard/index.html)) plus a [Power BI report](powerbi/README.md) and [build guide](dashboard/POWER_BI_GUIDE.md) ✅ done
 5. **Publish** – GitHub repo and live dashboard on GitHub Pages ✅ done
 
 ## Tools
