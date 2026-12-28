@@ -1,0 +1,57 @@
+createOrReplace
+
+	ref table National
+
+		measure 'Avg yield 2022-24 (t/ha)' = CALCULATE(AVERAGE(National[Yield (t/ha)]), National[Year] >= 2022)
+			formatString: 0.00
+
+		measure 'Avg yield 1981-83 (t/ha)' = CALCULATE(AVERAGE(National[Yield (t/ha)]), National[Year] >= 1981, National[Year] <= 1983)
+			formatString: 0.00
+
+		measure 'Yield growth since early 1980s' = DIVIDE(CALCULATE(AVERAGE(National[Yield (t/ha)]), National[Year] >= 2022), CALCULATE(AVERAGE(National[Yield (t/ha)]), National[Year] >= 1981, National[Year] <= 1983))
+			formatString: 0.0"x"
+
+		measure 'Production 2024 (million t)' = CALCULATE(SUM(National[Production (t)]), National[Year] = 2024) / 1000000
+			formatString: 0.00
+
+		measure 'Rain explains yield swings' = ```
+				VAR T = FILTER(ALL(National), NOT ISBLANK(National[Rain anomaly (%)]) && NOT ISBLANK(National[Yield vs trend (%)]))
+				VAR mx = AVERAGEX(T, National[Rain anomaly (%)])
+				VAR my = AVERAGEX(T, National[Yield vs trend (%)])
+				VAR cov = SUMX(T, (National[Rain anomaly (%)] - mx) * (National[Yield vs trend (%)] - my))
+				VAR vx = SUMX(T, (National[Rain anomaly (%)] - mx) ^ 2)
+				VAR vy = SUMX(T, (National[Yield vs trend (%)] - my) ^ 2)
+				RETURN DIVIDE(cov * cov, vx * vy)
+				```
+			formatString: 0%
+
+		measure 'Avg yield (t/ha)' = AVERAGE(National[Yield (t/ha)])
+			formatString: 0.00
+
+		measure 'Avg trend yield (t/ha)' = AVERAGE(National[Yield trend (t/ha)])
+			formatString: 0.00
+
+		measure 'Production (million t)' = SUM(National[Production (t)]) / 1000000
+			formatString: 0.00
+
+		measure 'Area (million ha)' = SUM(National[Area (ha)]) / 1000000
+			formatString: 0.00
+
+	ref table Regions
+
+		measure 'Regional yield (t/ha)' = DIVIDE(SUM(Regions[Production (t)]), SUM(Regions[Area (ha)]))
+			formatString: 0.00
+
+		measure 'Regional production (t)' = SUM(Regions[Production (t)])
+			formatString: #,0
+
+		measure 'Regional production (million t)' = SUM(Regions[Production (t)]) / 1000000
+			formatString: 0.00
+
+		measure 'Regional area (million ha)' = SUM(Regions[Area (ha)]) / 1000000
+			formatString: 0.00
+
+	ref table Peers
+
+		measure 'Peer yield (t/ha)' = AVERAGE(Peers[Yield 2022-24 (t/ha)])
+			formatString: 0.00
