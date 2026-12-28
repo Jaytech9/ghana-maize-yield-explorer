@@ -1,0 +1,220 @@
+{
+ "config": "{\"version\": \"5.43\", \"themeCollection\": {\"customTheme\": {\"name\": \"GhanaMaize_theme.json\", \"version\": \"5.43\", \"type\": 1}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useStylableVisualContainerHeader\": true, \"exportDataMode\": 1}}",
+ "layoutOptimization": 0,
+ "resourcePackages": [
+  {
+   "resourcePackage": {
+    "name": "RegisteredResources",
+    "type": 1,
+    "disabled": false,
+    "items": [
+     {
+      "type": 202,
+      "path": "GhanaMaize_theme.json",
+      "name": "GhanaMaize_theme.json"
+     }
+    ]
+   }
+  }
+ ],
+ "sections": [
+  {
+   "name": "overview001",
+   "displayName": "Overview",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "ordinal": 0,
+   "config": "{\"objects\": {\"background\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F4F6F3'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}]}}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 16,
+     "y": 8,
+     "z": 1000,
+     "width": 1248,
+     "height": 76,
+     "config": "{\"name\": \"0f6f158c184d409e8025\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 8, \"z\": 1000, \"width\": 1248, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Ghana maize: yields have tripled since the early 1980s\", \"textStyle\": {\"fontSize\": \"18pt\", \"color\": \"#1F2A24\", \"fontFamily\": \"Segoe UI\", \"fontWeight\": \"bold\"}}]}, {\"textRuns\": [{\"value\": \"Sources: FAOSTAT (1961\\u20132024) \\u00b7 MoFA-SRID district data (2013\\u20132017) \\u00b7 CHIRPS satellite rainfall (1981\\u20132024) \\u00b7 Analysis: Jones Yaw Kwamehene\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#5B6660\", \"fontFamily\": \"Segoe UI\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+    },
+    {
+     "x": 16,
+     "y": 92,
+     "z": 2000,
+     "width": 302,
+     "height": 112,
+     "config": "{\"name\": \"97e2efc69aae496b81f0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 92, \"z\": 2000, \"width\": 302, \"height\": 112}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"National.Avg yield 2022-24 (t/ha)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"n\", \"Entity\": \"National\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Avg yield 2022-24 (t/ha)\"}, \"Name\": \"National.Avg yield 2022-24 (t/ha)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1E7B4F'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"28D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average yield 2022\\u201324 (t/ha)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    },
+    {
+     "x": 332,
+     "y": 92,
+     "z": 3000,
+     "width": 302,
+     "height": 112,
+     "config": "{\"name\": \"7d5df96909994838b96e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 332, \"y\": 92, \"z\": 3000, \"width\": 302, \"height\": 112}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"National.Yield growth since early 1980s\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"n\", \"Entity\": \"National\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Yield growth since early 1980s\"}, \"Name\": \"National.Yield growth since early 1980s\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1E7B4F'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"28D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Yield growth vs 1981\\u201383'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    },
+    {
+     "x": 648,
+     "y": 92,
+     "z": 4000,
+     "width": 302,
+     "height": 112,
+     "config": "{\"name\": \"f4862c4a38ce407a8f3e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 92, \"z\": 4000, \"width\": 302, \"height\": 112}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"National.Production 2024 (million t)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"n\", \"Entity\": \"National\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Production 2024 (million t)\"}, \"Name\": \"National.Production 2024 (million t)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1E7B4F'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"28D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Production 2024 (million tonnes)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    },
+    {
+     "x": 964,
+     "y": 92,
+     "z": 5000,
+     "width": 302,
+     "height": 112,
+     "config": "{\"name\": \"118f9c608b23410db1f1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 964, \"y\": 92, \"z\": 5000, \"width\": 302, \"height\": 112}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"National.Rain explains yield swings\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"n\", \"Entity\": \"National\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Rain explains yield swings\"}, \"Name\": \"National.Rain explains yield swings\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1E7B4F'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"28D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Yield swings explained by rain'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    },
+    {
+     "x": 16,
+     "y": 218,
+     "z": 6000,
+     "width": 820,
+     "height": 486,
+     "config": "{\"name\": \"5b1a47abb1b644b78ef0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 218, \"z\": 6000, \"width\": 820, \"height\": 486}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"National.Year\", \"active\": true}], \"Y\": [{\"queryRef\": \"National.Avg yield (t/ha)\"}, {\"queryRef\": \"National.Avg trend yield (t/ha)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"n\", \"Entity\": \"National\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Year\"}, \"Name\": \"National.Year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Avg yield (t/ha)\"}, \"Name\": \"National.Avg yield (t/ha)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Avg trend yield (t/ha)\"}, \"Name\": \"National.Avg trend yield (t/ha)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"categoryAxis\": [{\"properties\": {\"axisType\": {\"expr\": {\"Literal\": {\"Value\": \"'Scalar'\"}}}, \"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"start\": {\"expr\": {\"Literal\": {\"Value\": \"1961D\"}}}, \"end\": {\"expr\": {\"Literal\": {\"Value\": \"2024D\"}}}}}], \"valueAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"titleText\": {\"expr\": {\"Literal\": {\"Value\": \"'t/ha'\"}}}}}]}, \"columnProperties\": {\"National.Avg yield (t/ha)\": {\"displayName\": \"Actual yield\"}, \"National.Avg trend yield (t/ha)\": {\"displayName\": \"Long-run trend\"}}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Yield per hectare against its long-run trend, 1961\\u20132024'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    },
+    {
+     "x": 850,
+     "y": 218,
+     "z": 7000,
+     "width": 414,
+     "height": 486,
+     "config": "{\"name\": \"20c8b1a715bf469e9aab\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 850, \"y\": 218, \"z\": 7000, \"width\": 414, \"height\": 486}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Peers.Country or region\", \"active\": true}], \"Y\": [{\"queryRef\": \"Peers.Peer yield (t/ha)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"Peers\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Country or region\"}, \"Name\": \"Peers.Country or region\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Peer yield (t/ha)\"}, \"Name\": \"Peers.Peer yield (t/ha)\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Peer yield (t/ha)\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#9FB8A8'\"}}}}}}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1E7B4F'\"}}}}}}, \"selector\": {\"data\": [{\"scopeId\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Peers\"}}, \"Property\": \"Country or region\"}}, \"Right\": {\"Literal\": {\"Value\": \"'Ghana'\"}}}}}]}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"labelPrecision\": {\"expr\": {\"Literal\": {\"Value\": \"2L\"}}}}}], \"valueAxis\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"categoryAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ghana vs neighbours, avg yield 2022\\u201324 (t/ha)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    }
+   ]
+  },
+  {
+   "name": "regions002",
+   "displayName": "Regions",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "ordinal": 1,
+   "config": "{\"objects\": {\"background\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F4F6F3'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}]}}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 16,
+     "y": 8,
+     "z": 8000,
+     "width": 1248,
+     "height": 76,
+     "config": "{\"name\": \"262e14449daf44bb9eb2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 8, \"z\": 8000, \"width\": 1248, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Regions: Eastern yields twice as much as Greater Accra (2013\\u20132017)\", \"textStyle\": {\"fontSize\": \"18pt\", \"color\": \"#1F2A24\", \"fontFamily\": \"Segoe UI\", \"fontWeight\": \"bold\"}}]}, {\"textRuns\": [{\"value\": \"Sources: FAOSTAT (1961\\u20132024) \\u00b7 MoFA-SRID district data (2013\\u20132017) \\u00b7 CHIRPS satellite rainfall (1981\\u20132024) \\u00b7 Analysis: Jones Yaw Kwamehene\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#5B6660\", \"fontFamily\": \"Segoe UI\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+    },
+    {
+     "x": 16,
+     "y": 92,
+     "z": 9000,
+     "width": 300,
+     "height": 112,
+     "config": "{\"name\": \"47f9797f15f14c069953\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 92, \"z\": 9000, \"width\": 300, \"height\": 112}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"RegionSummary.Rainfall zone\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"RegionSummary\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Rainfall zone\"}, \"Name\": \"RegionSummary.Rainfall zone\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Basic'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"selection\": [{\"properties\": {\"singleSelect\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Filter by rainfall zone'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[{\"name\": \"nb1\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"RegionSummary\"}}, \"Property\": \"Rainfall zone\"}}, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"RegionSummary\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Rainfall zone\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}, \"type\": \"Categorical\", \"howCreated\": 1}]"
+    },
+    {
+     "x": 16,
+     "y": 218,
+     "z": 10000,
+     "width": 420,
+     "height": 486,
+     "config": "{\"name\": \"758294d08e054384a683\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 218, \"z\": 10000, \"width\": 420, \"height\": 486}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"RegionSummary.Region\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(RegionSummary.Avg yield (t/ha))\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"RegionSummary\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Region\"}, \"Name\": \"RegionSummary.Region\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Avg yield (t/ha)\"}}, \"Function\": 0}, \"Name\": \"Sum(RegionSummary.Avg yield (t/ha))\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Avg yield (t/ha)\"}}, \"Function\": 0}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"labelPrecision\": {\"expr\": {\"Literal\": {\"Value\": \"2L\"}}}}}], \"valueAxis\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"categoryAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average yield by region, 2013\\u201317 (t/ha)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    },
+    {
+     "x": 450,
+     "y": 218,
+     "z": 11000,
+     "width": 814,
+     "height": 236,
+     "config": "{\"name\": \"8f5c819c53b947b882cf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 450, \"y\": 218, \"z\": 11000, \"width\": 814, \"height\": 236}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"RegionSummary.Region\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(RegionSummary.Share of production (%))\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"RegionSummary\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Region\"}, \"Name\": \"RegionSummary.Region\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Share of production (%)\"}}, \"Function\": 0}, \"Name\": \"Sum(RegionSummary.Share of production (%))\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Share of production (%)\"}}, \"Function\": 0}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"labelPrecision\": {\"expr\": {\"Literal\": {\"Value\": \"1L\"}}}}}], \"valueAxis\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"categoryAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#E09B12'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Share of national maize production, 2013\\u201317 (%)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    },
+    {
+     "x": 450,
+     "y": 468,
+     "z": 12000,
+     "width": 814,
+     "height": 236,
+     "config": "{\"name\": \"fc0a0dbfab504f4982c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 450, \"y\": 468, \"z\": 12000, \"width\": 814, \"height\": 236}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Regions.Year\", \"active\": true}], \"Series\": [{\"queryRef\": \"RegionSummary.Rainfall zone\"}], \"Y\": [{\"queryRef\": \"Regions.Regional yield (t/ha)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Regions\", \"Type\": 0}, {\"Name\": \"s\", \"Entity\": \"RegionSummary\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Year\"}, \"Name\": \"Regions.Year\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Rainfall zone\"}, \"Name\": \"RegionSummary.Rainfall zone\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Regional yield (t/ha)\"}, \"Name\": \"Regions.Regional yield (t/ha)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"categoryAxis\": [{\"properties\": {\"axisType\": {\"expr\": {\"Literal\": {\"Value\": \"'Categorical'\"}}}, \"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"valueAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Yield by rainfall zone, 2013\\u201317 (t/ha)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    },
+    {
+     "x": 330,
+     "y": 92,
+     "z": 13000,
+     "width": 304,
+     "height": 112,
+     "config": "{\"name\": \"04b01cf2003a486ba5ca\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 330, \"y\": 92, \"z\": 13000, \"width\": 304, \"height\": 112}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Regions.Regional yield (t/ha)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Regions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Regional yield (t/ha)\"}, \"Name\": \"Regions.Regional yield (t/ha)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1E7B4F'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"28D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Yield 2013\\u201317 (t/ha)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    },
+    {
+     "x": 646,
+     "y": 92,
+     "z": 14000,
+     "width": 304,
+     "height": 112,
+     "config": "{\"name\": \"c42686fc9b0f4ac9a154\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 92, \"z\": 14000, \"width\": 304, \"height\": 112}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Regions.Regional production (million t)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Regions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Regional production (million t)\"}, \"Name\": \"Regions.Regional production (million t)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1E7B4F'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"28D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Production 2013\\u201317 (million t)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    },
+    {
+     "x": 962,
+     "y": 92,
+     "z": 15000,
+     "width": 302,
+     "height": 112,
+     "config": "{\"name\": \"7e8b38b6049e41aa9cf5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 962, \"y\": 92, \"z\": 15000, \"width\": 302, \"height\": 112}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Regions.Regional area (million ha)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Regions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Regional area (million ha)\"}, \"Name\": \"Regions.Regional area (million ha)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1E7B4F'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"28D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Area harvested 2013\\u201317 (million ha)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    }
+   ]
+  },
+  {
+   "name": "rainfall003",
+   "displayName": "Rainfall",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "ordinal": 2,
+   "config": "{\"objects\": {\"background\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F4F6F3'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}]}}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 16,
+     "y": 8,
+     "z": 16000,
+     "width": 1248,
+     "height": 76,
+     "config": "{\"name\": \"80f777d01b844563a1a8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 8, \"z\": 16000, \"width\": 1248, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Rainfall: wet years help, but rain explains only about 17% of yield swings\", \"textStyle\": {\"fontSize\": \"18pt\", \"color\": \"#1F2A24\", \"fontFamily\": \"Segoe UI\", \"fontWeight\": \"bold\"}}]}, {\"textRuns\": [{\"value\": \"Sources: FAOSTAT (1961\\u20132024) \\u00b7 MoFA-SRID district data (2013\\u20132017) \\u00b7 CHIRPS satellite rainfall (1981\\u20132024) \\u00b7 Analysis: Jones Yaw Kwamehene\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#5B6660\", \"fontFamily\": \"Segoe UI\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+    },
+    {
+     "x": 16,
+     "y": 92,
+     "z": 17000,
+     "width": 300,
+     "height": 112,
+     "config": "{\"name\": \"43462d92339b436d8de7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 92, \"z\": 17000, \"width\": 300, \"height\": 112}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"National.Rain explains yield swings\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"n\", \"Entity\": \"National\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Rain explains yield swings\"}, \"Name\": \"National.Rain explains yield swings\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1E7B4F'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"28D\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Explained by rain (R\\u00b2)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    },
+    {
+     "x": 330,
+     "y": 92,
+     "z": 18000,
+     "width": 934,
+     "height": 112,
+     "config": "{\"name\": \"cd6aa02f1f774b6a83f6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 330, \"y\": 92, \"z\": 18000, \"width\": 934, \"height\": 112}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"How to read this page\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#1F2A24\", \"fontFamily\": \"Segoe UI\", \"fontWeight\": \"bold\"}}]}, {\"textRuns\": [{\"value\": \"Each point is one year (1981\\u20132024). Rain anomaly = main-season rainfall vs the 1991\\u20132020 normal, weighted by where maize is grown. Yield vs trend = how far that year's yield sat above or below its long-run trend.\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#5B6660\", \"fontFamily\": \"Segoe UI\"}}]}, {\"textRuns\": [{\"value\": \"A 10% wetter season lifts yield by about 4% on average. 1983 (a severe drought year) is the main outlier.\", \"textStyle\": {\"fontSize\": \"10pt\", \"color\": \"#5B6660\", \"fontFamily\": \"Segoe UI\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+    },
+    {
+     "x": 16,
+     "y": 218,
+     "z": 19000,
+     "width": 620,
+     "height": 486,
+     "config": "{\"name\": \"357862404d62499cbb60\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 218, \"z\": 19000, \"width\": 620, \"height\": 486}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"National.Year\", \"active\": true}], \"X\": [{\"queryRef\": \"Sum(National.Rain anomaly (%))\"}], \"Y\": [{\"queryRef\": \"Sum(National.Yield vs trend (%))\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"n\", \"Entity\": \"National\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Year\"}, \"Name\": \"National.Year\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Rain anomaly (%)\"}}, \"Function\": 0}, \"Name\": \"Sum(National.Rain anomaly (%))\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Yield vs trend (%)\"}}, \"Function\": 0}, \"Name\": \"Sum(National.Yield vs trend (%))\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#2F6FB5'\"}}}}}}}], \"trend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"lineColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#C8414B'\"}}}}}}}], \"categoryAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"titleText\": {\"expr\": {\"Literal\": {\"Value\": \"'Main-season rain vs normal (%)'\"}}}}}], \"valueAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"titleText\": {\"expr\": {\"Literal\": {\"Value\": \"'Yield vs trend (%)'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Rain anomaly vs yield vs trend, one point per year (%)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    },
+    {
+     "x": 650,
+     "y": 218,
+     "z": 20000,
+     "width": 614,
+     "height": 486,
+     "config": "{\"name\": \"cb608e6ee0d8479fb42e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 218, \"z\": 20000, \"width\": 614, \"height\": 486}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"National.Year\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(National.Rain anomaly (%))\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"n\", \"Entity\": \"National\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Year\"}, \"Name\": \"National.Year\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"n\"}}, \"Property\": \"Rain anomaly (%)\"}}, \"Function\": 0}, \"Name\": \"Sum(National.Rain anomaly (%))\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryAxis\": [{\"properties\": {\"axisType\": {\"expr\": {\"Literal\": {\"Value\": \"'Scalar'\"}}}, \"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"start\": {\"expr\": {\"Literal\": {\"Value\": \"1980D\"}}}, \"end\": {\"expr\": {\"Literal\": {\"Value\": \"2025D\"}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"valueAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#2F6FB5'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Main-season rainfall vs normal, 1981\\u20132024 (%)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1F2A24'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}"
+    }
+   ]
+  }
+ ],
+ "filters": "[]"
+}
